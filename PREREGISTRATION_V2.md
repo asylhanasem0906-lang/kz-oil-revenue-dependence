@@ -139,3 +139,34 @@ Version 2 is developed in a separate Git branch.
 Raw source files, data processing scripts, model implementations, evaluation outputs, and frozen selection records must be preserved.
 
 All reported numerical results must be traceable to generated analytical outputs.
+## 13. Final Model Specifications
+
+All candidate models are implemented in `src/monthly_v2_models.py`.
+
+M01–M09 retain the forecasting specifications used in Version 1.
+
+The additional models are defined as follows:
+
+- M10: AR(1) with an intercept on target log differences.
+- M11: AR(2) with an intercept on target log differences.
+- M12: Holt exponential smoothing with an estimated damped trend.
+- M13: OLS regression of target log differences on one-month-lagged Brent and USD/KZT log differences, including an intercept.
+- M14: Regression on one-month-lagged Brent and USD/KZT log differences with ARIMA(1,0,0) errors and a constant.
+- M15: Separate AR(2) models with intercepts on Brent and USD/KZT log differences. Component forecasts are multiplied to construct the target forecast.
+- M16: AR(2) with an intercept on Brent log differences and a naive forecast for USD/KZT. Component forecasts are multiplied.
+
+All log-difference forecasts are transformed back into price levels without an additional bias correction.
+
+All models are re-estimated at each forecast origin using an expanding historical window.
+
+Non-finite forecasts, non-positive forecasts, estimation failures, and optimization convergence failures are recorded. Models with incomplete validation forecasts are ineligible for selection.
+
+The predefined simplicity ordering for exact metric ties is:
+
+M01, M02, M03, M09, M06, M05, M10, M04, M12, M11, M07, M08, M13, M16, M15, M14.
+
+## 14. Prediction Interval Specifications
+
+Two interval methods will be compared at the nominal 80% coverage level.
+
+Method A uses empirical 10th and 90th percentiles of historical one-step
