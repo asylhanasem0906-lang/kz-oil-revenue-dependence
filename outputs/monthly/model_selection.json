@@ -1,0 +1,40 @@
+{
+    "selection_status": "frozen",
+    "created_at_utc": "2026-12-01T21:13:52.179311+00:00",
+    "target": "oil_price_kzt_per_barrel",
+    "forecast_horizon_months": 1,
+    "training_period": "2021-01 to 2023-12",
+    "validation_period": "2024-01 to 2024-12",
+    "test_period": "2025-01 to 2025-12",
+    "evaluation_type": "pseudo-out-of-sample",
+    "selection_metric": "MAAL",
+    "overprediction_weight": 2,
+    "underprediction_weight": 1,
+    "selected_model": "M05_AR1",
+    "selected_model_validation_metrics": {
+        "MAE": 1405.972959710102,
+        "RMSE": 1852.7964858554567,
+        "MAAL": 2230.5495314208656,
+        "bias": 243.18018371142531,
+        "observations": 12
+    },
+    "best_baseline": "M01_Naive",
+    "baseline_validation_metrics": {
+        "MAE": 1731.0939995000008,
+        "RMSE": 2033.882521724434,
+        "MAAL": 2477.9020709166675,
+        "bias": -237.477856666667,
+        "observations": 12
+    },
+    "MAAL_improvement_pct": 9.982337171391809,
+    "test_evaluation_performed": false,
+    "test_reselection_allowed": false,
+    "reestimation_strategy": "expanding_window",
+    "file_hashes_sha256": {
+        "PREREGISTRATION.md": "a2eea5ec7ae643e0a156c29e3550eb9ea48ad7b01b3aff65bc5a1586b505f07a",
+        "src/monthly_models.py": "40e2bec10892846dbdb93521e8ab1c25efaaf0a04cb273478e0824af8963d032",
+        "src/monthly_backtest.py": "ae0e5186b6ef4f5cb0c049c094f1a597dae83811a0bce6b2d4ce4cdf30ff22e2",
+        "src/monthly_select_model.py": "935cf929a906e083f8162f4914d19e87a264dce37631895673423ca9d03c6ef3",
+        "outputs/monthly/validation_model_ranking.csv": "7c523e08af19309e142edc50d9936d48a9b32c34ece4c09274b780e8fde16638"
+    }
+}
