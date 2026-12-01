@@ -1,0 +1,7 @@
+candidate,baseline,observations,candidate_correct_only,baseline_correct_only,discordant_pairs,exact_McNemar_p_value,candidate_warning_loss,baseline_warning_loss
+W01_Never_Alert,W02_Always_Alert,10,7,3,10,0.34375,9,7
+W03_Point_Forecast,W02_Always_Alert,10,7,3,10,0.34375,9,7
+W04_Lower_Bound,W02_Always_Alert,10,1,0,1,1.0,6,7
+W05_Logistic_030,W02_Always_Alert,10,2,0,2,0.5,5,7
+W06_Logistic_050,W02_Always_Alert,10,6,1,7,0.125,4,7
+W07_Logistic_070,W02_Always_Alert,10,7,2,9,0.1796875,6,7
