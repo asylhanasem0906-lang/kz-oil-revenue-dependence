@@ -1,0 +1,3 @@
+rank,method,observations,nominal_coverage_pct,empirical_coverage_pct,covered_observations,below_interval,above_interval,mean_interval_width,mean_interval_score,MIS_improvement_pct,simplicity_rank
+1,Volatility_Adjusted,36,80.0,88.88888888888889,32,3,1,7491.041068317999,8118.8798454718635,2.5225874987938934,1
+2,Empirical,36,80.0,86.11111111111111,31,2,3,7671.5646749865655,8328.98580003999,0.0,0

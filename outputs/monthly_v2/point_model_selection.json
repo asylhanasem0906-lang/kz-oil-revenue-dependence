@@ -1,0 +1,45 @@
+{
+    "version": "V2",
+    "selection_status": "point_model_frozen",
+    "created_at_utc": "2026-12-01T22:35:05.999269+00:00",
+    "target": "oil_price_kzt_per_barrel",
+    "forecast_horizon_months": 1,
+    "training_period": "2016-01 to 2022-12",
+    "validation_period": "2023-01 to 2025-12",
+    "test_period": "2026-01 to 2026-10",
+    "evaluation_type": "pseudo-out-of-sample",
+    "selection_metric": "MAAL",
+    "overprediction_weight": 2,
+    "underprediction_weight": 1,
+    "selected_model": "M05_AR1",
+    "selected_model_metrics": {
+        "observations": 36,
+        "MAE": 1996.398958725616,
+        "RMSE": 2382.1487983076986,
+        "MAAL": 2964.323151204579,
+        "bias": -60.55057376769087
+    },
+    "best_baseline": "M01_Naive",
+    "baseline_metrics": {
+        "observations": 36,
+        "MAE": 2009.0115637566144,
+        "RMSE": 2407.639429553788,
+        "MAAL": 3094.9452956349214,
+        "bias": 162.85589999999996
+    },
+    "MAAL_improvement_pct": 4.220499296532654,
+    "reestimation_strategy": "expanding_window",
+    "test_evaluation_performed": false,
+    "test_reselection_allowed": false,
+    "interval_selection_status": "pending",
+    "warning_selection_status": "pending",
+    "file_hashes_sha256": {
+        "PREREGISTRATION_V2.md": "0873900f2525564019f158cea28b934c6f12cce890ca319ecdf02ef2d9faaeb9",
+        "src/monthly_v2_models.py": "3927807a82bb9dfc783fee411b9475de9a4ee7f1ac35f75b2cb272bd805f1e65",
+        "src/monthly_v2_backtest.py": "25e64a0c3f9bca5204d19f7bd90b55694b172ff832eb2f061e5c46ada88e8265",
+        "src/monthly_v2_select_point_model.py": "b6541ecff74b9ae4f9b2c4b0b37e74f405339b302ddef6e3396c8835fcacddff",
+        "data/processed/monthly_v2_oil_risk_dataset.csv": "43b3213c7ccb0f5d1cdcac2d02a5483198ee12db0581eac8a04bc4ec965b612d",
+        "outputs/monthly_v2/validation_model_ranking.csv": "a781af04c747fc79b62bf6ee2f22f653ff5662e5ba1fcc0cbf689be8a62e2423",
+        "outputs/monthly_v2/validation_forecasts_all_models.csv": "4216d2b765c6b1eeece448999601d6d89a30283c46dc48267d39045c53117c53"
+    }
+}
