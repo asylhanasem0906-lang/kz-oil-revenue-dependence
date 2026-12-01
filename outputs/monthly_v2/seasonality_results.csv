@@ -1,0 +1,4 @@
+variable,observations,seasonal_period,seasonal_strength
+Brent,84,12,0.2079038522088068
+USD_KZT,84,12,0.31439086951185313
+Oil_Price_KZT,84,12,0.22255988045048525

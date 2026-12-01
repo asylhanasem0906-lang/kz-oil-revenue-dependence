@@ -1,0 +1,33 @@
+variable,transformation,observations,ADF_statistic,ADF_p_value,ADF_lags,KPSS_statistic,KPSS_p_value,KPSS_lags,KPSS_warning,conclusion
+Brent,Level,84,-2.2503957416746694,0.1884654390024295,1,0.7296888102703898,0.010846471793600928,4,,Nonstationarity supported
+Brent,First_Difference,83,-6.526333925938613,1.0124540282314267e-08,1,0.0774717260255122,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported
+Brent,Log_Level,84,-2.101156461262516,0.24404983696342097,2,0.6104826816088326,0.021683392581015218,4,,Nonstationarity supported
+Brent,Log_Difference,83,-7.374573035874709,8.790974470517988e-11,1,0.09111852770130302,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported
+USD_KZT,Level,84,0.36899071358321217,0.98029752653704,3,1.6449491851114624,0.01,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",Nonstationarity supported
+USD_KZT,First_Difference,83,-7.624928243522798,2.0808294620135258e-11,2,0.2557446447264283,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported
+USD_KZT,Log_Level,84,-0.023855680873487835,0.9565142092254033,2,1.635961701485808,0.01,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",Nonstationarity supported
+USD_KZT,Log_Difference,83,-8.488238947607917,1.3351071722302776e-13,1,0.24763507379332922,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported
+Oil_Price_KZT,Level,84,-1.4230235329051495,0.5711899407278392,0,1.0711217421751724,0.01,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",Nonstationarity supported
+Oil_Price_KZT,First_Difference,83,-8.457425642980299,1.6007940814283887e-13,0,0.06313801422788626,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported
+Oil_Price_KZT,Log_Level,84,-1.6195431747841416,0.4729688020783412,2,1.0573619887084227,0.01,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",Nonstationarity supported
+Oil_Price_KZT,Log_Difference,83,-7.032393329110839,6.137534002939688e-10,1,0.06857451361763098,0.1,4,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",Stationarity supported

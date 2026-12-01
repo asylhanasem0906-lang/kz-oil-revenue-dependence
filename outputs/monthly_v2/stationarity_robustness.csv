@@ -1,0 +1,313 @@
+variable,transformation,regression,lag,ADF_statistic,ADF_p_value,KPSS_statistic,KPSS_p_value,ADF_reject_unit_root,KPSS_reject_stationarity,KPSS_warning,stationarity_supported,nonstationarity_supported
+Brent,Level,c,1,-2.2503957416746694,0.1884654390024295,1.6372300735104977,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,c,2,-1.8252155103458547,0.3680166878523127,1.133402655168877,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,c,3,-1.706955987854541,0.4275321533762421,0.8814142956675235,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,c,4,-1.777774007023815,0.3915507665456909,0.7296888102703898,0.010846471793600928,False,True,,False,True
+Brent,Level,c,6,-1.4454012198580464,0.5603272334235347,0.5574461116840133,0.028728353224321334,False,True,,False,True
+Brent,Level,c,8,-2.2214730262367817,0.1985444920074459,0.46472082495951594,0.04961242681091984,False,True,,False,True
+Brent,Level,c,12,-1.8220845464915982,0.36955375403324897,0.37558757342186655,0.08767777007678165,False,False,,False,False
+Brent,Level,ct,1,-2.5224642443150125,0.31682349320281944,0.4079227204321844,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,ct,2,-2.090215253515746,0.5515715187694282,0.28499619525913844,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,ct,3,-1.9647762425040838,0.6204826407927304,0.22358272290013728,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Level,ct,4,-2.1410895401580814,0.5230244658885609,0.18661270469682417,0.021020235738690933,False,True,,False,True
+Brent,Level,ct,6,-1.7616192802585386,0.7229642237008289,0.14467170121699824,0.05245981256111436,False,False,,False,False
+Brent,Level,ct,8,-2.586917497801932,0.28595102169544706,0.12187495718797067,0.09467600520746171,False,False,,False,False
+Brent,Level,ct,12,-2.15493525261987,0.5152304305819353,0.10015076561742904,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,First_Difference,c,1,-6.526333925938613,1.0124540282314267e-08,0.07059385142930052,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,First_Difference,c,2,-5.549744193349499,1.6300040835583927e-06,0.07104209140423214,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,First_Difference,c,3,-4.185596465045289,0.0006968836462737813,0.07547407527067578,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,First_Difference,c,4,-3.6443945811687475,0.004966867354925145,0.0774717260255122,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,First_Difference,c,6,-2.876094602121845,0.048199327515584284,0.08146440935232817,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,First_Difference,c,8,-2.4198339505487563,0.13621649259029434,0.08233232653098249,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,First_Difference,c,12,-2.386704074730084,0.14552430379324616,0.08796357267335823,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,Log_Level,c,1,-2.9027614110054016,0.04502782398923469,1.3041210859858388,0.01,True,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,False
+Brent,Log_Level,c,2,-2.101156461262516,0.24404983696342097,0.9202129140165616,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Log_Level,c,3,-1.9666129281763303,0.30140123644229233,0.7276536207000296,0.011031489027270035,False,True,,False,True
+Brent,Log_Level,c,4,-1.6560889713936262,0.45386681243009264,0.6104826816088326,0.021683392581015218,False,True,,False,True
+Brent,Log_Level,c,6,-1.700912070834633,0.4306426119086512,0.47329610761712626,0.04768105684298959,False,True,,False,True
+Brent,Log_Level,c,8,-1.9732005465057088,0.2984459108937665,0.3972680382238692,0.07833274214488398,False,False,,False,False
+Brent,Log_Level,c,12,-1.9354374813668807,0.315578160877257,0.3252593556792821,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,Log_Level,ct,1,-3.161766067125759,0.09229297728457375,0.35503849217801864,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Log_Level,ct,2,-2.2933003805985654,0.437659106713189,0.25302931562900627,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Brent,Log_Level,ct,3,-2.1408353872866472,0.5231674727133991,0.2020219101528176,0.015241783692693403,False,True,,False,True
+Brent,Log_Level,ct,4,-1.8885402479219822,0.6605866027580501,0.17091070356475216,0.029241080362706527,False,True,,False,True
+Brent,Log_Level,ct,6,-1.9138154138839154,0.647480169770592,0.13405651865118473,0.07211755805336159,False,False,,False,False
+Brent,Log_Level,ct,8,-2.2385117073176795,0.46821273327360974,0.11328912758346438,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,Log_Level,ct,12,-2.1618669255588094,0.5113266362500831,0.09393048510977295,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,Log_Difference,c,1,-7.374573035874709,8.790974470517988e-11,0.06836877210631669,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,Log_Difference,c,2,-6.079977103931762,1.0981465891750246e-07,0.07138835685094394,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,Log_Difference,c,3,-5.466803639232957,2.4485043461597955e-06,0.08050967093790609,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,Log_Difference,c,4,-4.5170172030645634,0.0001831766339957133,0.09111852770130302,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,Log_Difference,c,6,-3.2797321833747524,0.015809114421640756,0.10323855859116063,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Brent,Log_Difference,c,8,-2.547639767836701,0.10430899327439153,0.10240432850508897,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Brent,Log_Difference,c,12,-2.5099007125116715,0.11308392152723795,0.10970204732266747,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+USD_KZT,Level,c,1,-0.47414702701386036,0.8969635601116523,3.9141643821684187,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,2,0.07855939040238694,0.964566387252872,2.6595241979263715,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,3,0.36899071358321217,0.98029752653704,2.026954029219415,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,4,0.2939248546655143,0.9770640391612975,1.6449491851114624,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,6,0.4118595597706684,0.9819330692916102,1.208144724841829,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,8,0.4541188810395437,0.9834098036016327,0.9653863453084753,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,c,12,0.2391436472671603,0.9743735396751533,0.7051590444323897,0.013076450506146385,False,True,,False,True
+USD_KZT,Level,ct,1,-4.30575682405541,0.003082170011398013,0.39236918111102265,0.01,True,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,False
+USD_KZT,Level,ct,2,-3.458214255708167,0.04408216962730672,0.2965346711351228,0.01,True,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,False
+USD_KZT,Level,ct,3,-3.105171628836331,0.1050051872246674,0.24529142597323983,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Level,ct,4,-2.831828840557546,0.18549979981352305,0.21142989806701204,0.011713788224870484,False,True,,False,True
+USD_KZT,Level,ct,6,-2.867432528132135,0.17327987948650675,0.17026372400301437,0.029780229997488018,False,True,,False,True
+USD_KZT,Level,ct,8,-3.2022044163477905,0.08396333907886844,0.1477049521748044,0.048579206520996336,False,True,,False,True
+USD_KZT,Level,ct,12,-3.4151880466754787,0.049391532645824084,0.12722662987561265,0.08476550023034694,True,False,,True,False
+USD_KZT,First_Difference,c,1,-9.056734505570757,4.679608080976045e-15,0.13956916778481065,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,2,-7.624928243522798,2.0808294620135258e-11,0.18130651045504803,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,3,-5.84270780774655,3.744902609680177e-07,0.23617849016041784,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,4,-5.482897754729664,2.2633886321513534e-06,0.2557446447264283,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,6,-3.454642214259728,0.009231314181082854,0.2808946997838129,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,8,-3.2257195395821947,0.018543372715250372,0.2927978694237965,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,First_Difference,c,12,-2.5755720145617054,0.0981518656806501,0.30871851099220093,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+USD_KZT,Log_Level,c,1,-0.48066824119778706,0.8957340712396966,3.9089083199490635,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,2,-0.023855680873487835,0.9565142092254033,2.650080149540003,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,3,0.13077478184878838,0.968100498213067,2.0172408848628014,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,4,0.006222404865754774,0.9590436594367758,1.635961701485808,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,6,0.10428570588648386,0.9663524839094051,1.2003268324423457,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,8,0.2491706025215727,0.9748884393209618,0.9582705341489328,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,c,12,-0.11560114379399175,0.9478622571108514,0.6984734506700351,0.013684231757269537,False,True,,False,True
+USD_KZT,Log_Level,ct,1,-4.176879343895733,0.004850480275761804,0.3545387649353445,0.01,True,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,False
+USD_KZT,Log_Level,ct,2,-3.3700083678967925,0.05552586397181515,0.2637003828642936,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,ct,3,-3.063415275113247,0.11520502514449493,0.21632804084135981,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+USD_KZT,Log_Level,ct,4,-2.7932056376843635,0.19945114023707594,0.18607791505464663,0.02122078185450751,False,True,,False,True
+USD_KZT,Log_Level,ct,6,-2.950590690367082,0.14642260682374708,0.1500517728975083,0.046623522585409756,False,True,,False,True
+USD_KZT,Log_Level,ct,8,-3.2204847032566706,0.08039660589282654,0.13049616669414596,0.07871080241824821,False,False,,False,False
+USD_KZT,Log_Level,ct,12,-3.182837822244557,0.08787604199269355,0.11240988890023944,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+USD_KZT,Log_Difference,c,1,-8.488238947607917,1.3351071722302776e-13,0.16052681674725616,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,2,-6.982177753525296,8.138843187343509e-10,0.19327586314608408,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,3,-5.46895560054367,2.4229247121284792e-06,0.2336646690051463,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,4,-5.136177128344628,1.185137263325369e-05,0.24763507379332922,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,6,-3.477682658495425,0.008579093837065913,0.2687436587263205,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,8,-3.367936210722269,0.012101713825932338,0.28354125765037774,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+USD_KZT,Log_Difference,c,12,-2.6126950034700287,0.09040175185529259,0.29221876590960816,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,Level,c,1,-1.510259379525269,0.5284302034934274,2.4703870241620547,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,c,2,-1.2523123456775929,0.650697537950937,1.6947256655628824,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,c,3,-1.145584703056286,0.6965553465745693,1.3054479517831927,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,c,4,-1.360187457366959,0.6012070365139708,1.0711217421751724,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,c,6,-0.9772782862876103,0.7614610602640894,0.8064826639694654,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,c,8,-1.5306199823614204,0.518313379589554,0.6639649236651576,0.016821370575894765,False,True,,False,True
+Oil_Price_KZT,Level,c,12,-1.190908164361254,0.6774945106468415,0.5212098028899333,0.036889684033798796,False,True,,False,True
+Oil_Price_KZT,Level,ct,1,-2.247706475659034,0.46306221134018843,0.46972851457145115,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,ct,2,-1.9950542538579543,0.6041253686391334,0.3280484887479641,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,ct,3,-1.889514908675025,0.6600849699084321,0.2565427867494518,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Level,ct,4,-2.212407572454245,0.4828702304797889,0.2133231115638428,0.011003833163558954,False,True,,False,True
+Oil_Price_KZT,Level,ct,6,-1.827767345058958,0.6912176531951368,0.16491468029722597,0.03423776641897835,False,True,,False,True
+Oil_Price_KZT,Level,ct,8,-2.4221403614964543,0.36791601824445264,0.1390957010908914,0.06278573872057147,False,False,,False,False
+Oil_Price_KZT,Level,ct,12,-2.15175408591605,0.5170216741721281,0.11447758524307579,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,First_Difference,c,1,-6.851405501052539,1.6905958267534825e-09,0.054884345120185654,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,First_Difference,c,2,-5.670704791753792,8.936038788829788e-07,0.058915204696550635,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,First_Difference,c,3,-4.021512171993628,0.0013019629665561377,0.06361851183937317,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,First_Difference,c,4,-3.3529974958374704,0.012669427301539238,0.06313801422788626,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,First_Difference,c,6,-3.251389477636856,0.017196210602971454,0.06491863757564219,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,First_Difference,c,8,-2.4738771137904805,0.12196035964403423,0.06724123624083517,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,First_Difference,c,12,-2.365228787774615,0.15179172479705832,0.07387732517447812,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,Log_Level,c,1,-2.1655472812229055,0.21898650803191338,2.3667207308425953,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,c,2,-1.6195431747841416,0.4729688020783412,1.6413043414575057,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,c,3,-1.4579125037407217,0.5542192830506376,1.2774363951512948,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,c,4,-1.2372013533420843,0.6573914856030993,1.0573619887084227,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,c,6,-1.1930123603380818,0.6765943716444688,0.8034302120053957,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,c,8,-1.4654488357540283,0.5505288536952035,0.6632431936227831,0.01688698239792881,False,True,,False,True
+Oil_Price_KZT,Log_Level,c,12,-1.3009130377737503,0.6287544943294325,0.5222171729780041,0.03666279887882791,False,True,,False,True
+Oil_Price_KZT,Log_Level,ct,1,-2.957935682534831,0.1442234267577132,0.3565079098161461,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,ct,2,-2.31665336570184,0.42476128987890793,0.2531961308027732,0.01,False,True,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is smaller than the p-value returned.
+",False,True
+Oil_Price_KZT,Log_Level,ct,3,-2.0981651700437784,0.5471240915993214,0.2016361715506029,0.015386435668523912,False,True,,False,True
+Oil_Price_KZT,Log_Level,ct,4,-1.9593641174578107,0.6233831470226168,0.17034737414810067,0.02971052154324944,False,True,,False,True
+Oil_Price_KZT,Log_Level,ct,6,-1.8884752674085585,0.6606200355165619,0.13377887828429932,0.07263170688092717,False,False,,False,False
+Oil_Price_KZT,Log_Level,ct,8,-2.3039660157110413,0.4317574341602557,0.11340724289571114,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,Log_Level,ct,12,-2.1596086670022685,0.5125985387288619,0.09458855906853453,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,Log_Difference,c,1,-7.032393329110839,6.137534002939688e-10,0.05292611713759042,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,Log_Difference,c,2,-6.077336487310222,1.1134248889008652e-07,0.054997702528137495,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,Log_Difference,c,3,-5.236412486427069,7.405483363898993e-06,0.061459998180327456,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,Log_Difference,c,4,-4.434614500003603,0.00025764880266001975,0.06857451361763098,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,Log_Difference,c,6,-3.3775760819568976,0.011747471489267932,0.07764755064447879,0.1,True,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",True,False
+Oil_Price_KZT,Log_Difference,c,8,-2.565422106633541,0.10035645452764969,0.07857070973331637,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
+Oil_Price_KZT,Log_Difference,c,12,-2.4635098906253776,0.12460703230955239,0.08475853164273443,0.1,False,False,"The test statistic is outside of the range of p-values available in the
+look-up table. The actual p-value is greater than the p-value returned.
+",False,False
