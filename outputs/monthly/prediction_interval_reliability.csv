@@ -1,0 +1,4 @@
+model,observations,covered_count,nominal_coverage_pct,empirical_coverage_pct,coverage_gap_pp,coverage_ci_lower_pct,coverage_ci_upper_pct,binomial_p_value,reject_nominal_coverage,mean_interval_width
+M05_AR1,12,9,80.0,75.0,-5.0,42.81415381219003,94.51393554720076,0.7165321584640001,False,5310.9797765251415
+M01_Naive,12,9,80.0,75.0,-5.0,42.81415381219003,94.51393554720076,0.7165321584640001,False,5678.106859783332
+M02_Seasonal_Naive,12,9,80.0,75.0,-5.0,42.81415381219003,94.51393554720076,0.7165321584640001,False,9429.563506650002

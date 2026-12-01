@@ -1,0 +1,4 @@
+model,observations,nominal_coverage_pct,empirical_coverage_pct,covered_count,mean_interval_width,below_interval_count,above_interval_count
+M01_Naive,12,80,75.0,9,5678.106859783332,1,2
+M02_Seasonal_Naive,12,80,75.0,9,9429.563506650004,2,1
+M05_AR1,12,80,75.0,9,5310.979776525142,1,2

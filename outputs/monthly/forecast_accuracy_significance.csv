@@ -1,0 +1,7 @@
+selected_model,benchmark,loss_metric,observations,forecast_horizon,mean_loss_difference,dm_hln_statistic,p_value,alpha,conclusion
+M05_AR1,M01_Naive,MAE,12,1,196.99187515875883,1.0222705796162992,0.3286094646237303,0.05,No statistically significant difference detected
+M05_AR1,M01_Naive,MSE,12,1,456920.2872891591,0.4818856280674342,0.6393319600532739,0.05,No statistically significant difference detected
+M05_AR1,M01_Naive,MAAL,12,1,569.8027101606046,1.8585606477414454,0.09003201598376863,0.05,No statistically significant difference detected
+M05_AR1,M02_Seasonal_Naive,MAE,12,1,-845.611373757907,-1.4968893120948528,0.1625540261162428,0.05,No statistically significant difference detected
+M05_AR1,M02_Seasonal_Naive,MSE,12,1,-6642072.849342421,-1.7773722916509147,0.10313074019559026,0.05,No statistically significant difference detected
+M05_AR1,M02_Seasonal_Naive,MAAL,12,1,-1565.5479308393933,-1.4707540028673238,0.1693758031029562,0.05,No statistically significant difference detected

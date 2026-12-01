@@ -1,0 +1,10 @@
+model,threshold_scenario,moderate_threshold,high_threshold,observations,accuracy_pct,actual_adverse_events,predicted_adverse_events,true_positive,true_negative,false_alerts,missed_adverse_events,adverse_recall_pct,alert_precision_pct,risk_underestimations,risk_overestimations
+M05_AR1,sensitive,-3,-8,12,41.66666666666667,7,0,0,5,0,7,0.0,,7,0
+M01_Naive,sensitive,-3,-8,12,41.66666666666667,7,0,0,5,0,7,0.0,,7,0
+M02_Seasonal_Naive,sensitive,-3,-8,12,41.66666666666667,7,2,1,4,1,6,14.285714285714285,50.0,6,1
+M05_AR1,primary,-5,-10,12,75.0,3,0,0,9,0,3,0.0,,3,0
+M01_Naive,primary,-5,-10,12,75.0,3,0,0,9,0,3,0.0,,3,0
+M02_Seasonal_Naive,primary,-5,-10,12,75.0,3,2,1,8,1,2,33.33333333333333,50.0,2,1
+M05_AR1,conservative,-7,-12,12,91.66666666666666,1,0,0,11,0,1,0.0,,1,0
+M01_Naive,conservative,-7,-12,12,91.66666666666666,1,0,0,11,0,1,0.0,,1,0
+M02_Seasonal_Naive,conservative,-7,-12,12,100.0,1,1,1,11,0,0,100.0,100.0,0,0

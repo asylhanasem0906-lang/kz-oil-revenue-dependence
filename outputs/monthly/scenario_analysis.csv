@@ -1,0 +1,7 @@
+base_month,base_brent,base_usdkzt,base_oil_price_kzt,brent_shock_pct,usdkzt_shock_pct,scenario_brent,scenario_usdkzt,scenario_oil_price_kzt,absolute_change_kzt,change_pct,risk_level,recommendation,scenario
+2025-12-01,62.54,511.9348,32016.402392,0,0,62.54,511.9348,32016.402392,0.0,0.0,LOW,Continue routine monitoring.,Base Case
+2025-12-01,62.54,511.9348,32016.402392,10,0,68.79400000000001,511.9348,35218.042631200005,3201.6402392000055,10.000000000000009,LOW,Continue routine monitoring.,Optimistic
+2025-12-01,62.54,511.9348,32016.402392,-10,0,56.286,511.9348,28814.7621528,-3201.640239199998,-9.999999999999998,HIGH,Conduct an additional fiscal stress test.,Oil Price Decline
+2025-12-01,62.54,511.9348,32016.402392,-10,10,56.286,563.12828,31696.23836808,-320.1640239199987,-1.0000000000000009,LOW,Continue routine monitoring.,Currency Cushioning
+2025-12-01,62.54,511.9348,32016.402392,-10,-5,56.286,486.33806,27374.02404516,-4642.37834684,-14.500000000000002,HIGH,Conduct an additional fiscal stress test.,Double Negative Shock
+2025-12-01,62.54,511.9348,32016.402392,-25,5,46.905,537.5315400000001,25212.916883700003,-6803.485508299997,-21.249999999999993,HIGH,Conduct an additional fiscal stress test.,Severe Stress

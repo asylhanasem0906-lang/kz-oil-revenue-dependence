@@ -1,0 +1,7 @@
+model,method,observations,accuracy_pct,binary_accuracy_pct,balanced_accuracy_pct,adverse_recall_pct,precision_pct,f1_score,specificity_pct,detected_adverse_events,missed_adverse_events,false_alerts,total_alerts,risk_underestimations
+M01_Naive,Point-based,12,75.0,75.0,50.0,0.0,,0.0,100.0,0,3,0,0,3
+M01_Naive,Interval-based,12,25.0,25.0,50.0,100.0,25.0,0.4,0.0,3,0,9,12,0
+M02_Seasonal_Naive,Point-based,12,75.0,75.0,61.11111111111111,33.33333333333333,50.0,0.4,88.88888888888889,1,2,1,2,2
+M02_Seasonal_Naive,Interval-based,12,33.33333333333333,58.333333333333336,72.22222222222221,100.0,37.5,0.5454545454545454,44.44444444444444,3,0,5,8,0
+M05_AR1,Point-based,12,75.0,75.0,50.0,0.0,,0.0,100.0,0,3,0,0,3
+M05_AR1,Interval-based,12,25.0,25.0,50.0,100.0,25.0,0.4,0.0,3,0,9,12,0

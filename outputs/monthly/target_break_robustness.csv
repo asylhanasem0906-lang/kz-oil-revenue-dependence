@@ -1,0 +1,7 @@
+transformation,specification,break_type,ZA_statistic,p_value,critical_5pct,selected_lag,estimated_break_date,reject_H0
+Level,c,Intercept break,-3.4847770723755835,0.689461282736948,-4.81067,0,2021-12,False
+Level,t,Trend break,-3.372396381803603,0.4263839463254709,-4.4058,0,2022-04,False
+Level,ct,Intercept and trend break,-4.053339082404536,0.4680657210134093,-5.07332,0,2022-01,False
+Log Level,c,Intercept break,-3.5557280349177054,0.6434216572238899,-4.81067,0,2021-12,False
+Log Level,t,Trend break,-3.339512016396348,0.4465782262365833,-4.4058,0,2022-04,False
+Log Level,ct,Intercept and trend break,-3.958207860372517,0.5319852485753939,-5.07332,0,2022-01,False
