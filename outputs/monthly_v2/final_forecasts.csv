@@ -1,0 +1,4 @@
+model,role,last_observed_month,forecast_month,training_observations,previous_actual,forecast,forecast_change_pct,interval_method,lower_80,upper_80,lower_change_pct,upper_change_pct,point_risk,downside_risk,warning_policy,warning_alert
+M05_AR1,Selected,2026-10-01,2026-11-01,130,55848.15319090909,55209.32774047052,-1.1438613704106482,Volatility_Adjusted,46154.569572903005,68140.4068974921,-17.35703521810279,22.01013463160304,LOW,HIGH,W02_Always_Alert,1.0
+M01_Naive,Benchmark,2026-10-01,2026-11-01,130,55848.15319090909,55848.15319090909,0.0,,,,,,LOW,,,
+M02_Seasonal_Naive,Benchmark,2026-10-01,2026-11-01,130,55848.15319090909,33349.536,-40.28533784098593,,,,,,HIGH,,,
