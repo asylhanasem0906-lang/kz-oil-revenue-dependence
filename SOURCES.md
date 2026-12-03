@@ -1,545 +1,293 @@
-# Источники данных и методология
+# Data Sources and Methodology — V2
 
-## Общая информация о проекте
+## 1. Project Overview
 
-**Название проекта:** Индикатор зависимости от нефтяных налоговых поступлений в Казахстане  
-**Страна:** Республика Казахстан  
-**Период исследования:** 2007–2025 годы  
-**Частота данных:** Годовая  
-**Репозиторий:** `kz-oil-revenue-dependence`
+**Project title:** Kazakhstan Oil Price Risk Monitor: A Currency-Adjusted Early Warning System
 
-Данный документ содержит описание источников статистических данных, используемых показателей, единиц измерения, способов обработки и ограничений исследования.
+**Country:** Republic of Kazakhstan
 
-Подробная информация об источниках поступлений Национального фонда и доходов государственного бюджета за каждый год приведена в конце документа.
+**Repository:** `kz-oil-revenue-dependence`
 
-## 1. Определение исследуемого индикатора
+**Observation period:** January 2016 – October 2026
 
-В качестве зависимой переменной используется отношение прямых налоговых поступлений от предприятий нефтяного сектора в Национальный фонд Республики Казахстан к доходам государственного бюджета.
+**Data frequency:** Monthly
 
-**Формула:**
+**Total observations:** 130
 
-Y_t = 100 × OilTaxNF_t / StateIncome_t
+**Forecast horizon:** One month ahead
 
-Где:
+**Evaluation framework:** Pseudo-out-of-sample rolling-origin forecasting
 
-- **OilTaxNF_t** — прямые налоговые поступления от предприятий нефтяного сектора в Национальный фонд Республики Казахстан.
-- **StateIncome_t** — доходы государственного бюджета Республики Казахстан.
-- **Единицы измерения исходных показателей:** тысячи тенге.
-- **Единица измерения итогового индикатора:** проценты (%).
+The project monitors currency-adjusted international oil price conditions relevant to Kazakhstan. It combines international Brent crude oil prices and the USD/KZT exchange rate to construct a monthly oil price risk indicator expressed in Kazakhstani tenge.
 
-Рассчитываемый показатель создан специально для данного исследования. Он не является официальным показателем доли нефтяных доходов в государственном бюджете Казахстана.
+The original annual fiscal revenue analysis has been archived in `docs/archive/SOURCES_ANNUAL_V0.md`.
 
-### 1.1. Налоговые поступления в Национальный фонд
+## 2. Target Variable
 
-**Источник:** Министерство финансов Республики Казахстан и официальные отчёты о формировании и использовании Национального фонда.
+The dependent variable is constructed as follows:
 
-**Период:** 2007–2025 годы.
+**Y(t) = Brent(t) × USD/KZT(t)**
 
-**Файлы:** `data/raw/nf_report_2007*` — `data/raw/nf_report_2025*`.
+Where:
 
-**Используемый показатель:** Прямые налоги от предприятий нефтяного сектора, зачисляемые в Национальный фонд, без включения трансфертов, инвестиционного дохода и иных поступлений, не относящихся к определённому числителю.
+- Y(t) — currency-adjusted Brent oil price in KZT per barrel.
+- Brent(t) — monthly average Brent crude oil price in USD per barrel.
+- USD/KZT(t) — monthly average exchange rate in KZT per USD.
 
-**Единица измерения:** Тысячи тенге.
+**Variable name:** `oil_price_kzt_per_barrel`
 
-Для каждого года ниже отдельно указаны название официального документа, ссылка на источник, дата скачивания, страница, таблица и строка, из которой получено значение.
+The indicator represents the product of two monthly averages rather than the monthly average of daily currency-adjusted oil prices.
 
-### 1.2. Доходы государственного бюджета
+It is a proxy for external oil price conditions and should not be interpreted as actual oil export revenue, government revenue, National Fund inflows, or an official measure of fiscal dependence.
 
-**Источник:** Министерство финансов Республики Казахстан, официальные отчёты об исполнении государственного бюджета.
+## 3. Primary Data Sources
 
-**Период:** 2007–2025 годы.
+### 3.1. Brent Crude Oil Price
 
-**Файлы:** `data/raw/budget_execution_2007*` — `data/raw/budget_execution_2025*`.
+- **Original provider:** U.S. Energy Information Administration (EIA).
+- **Distribution platform:** Federal Reserve Economic Data (FRED), Federal Reserve Bank of St. Louis.
+- **Series name:** Crude Oil Prices: Brent – Europe.
+- **Series ID:** `MCOILBRENTEU`.
+- **Frequency:** Monthly.
+- **Unit:** USD per barrel.
+- **Selected period:** January 2016 – October 2026.
+- **Raw file:** `data/raw/MCOILBRENTEU.xlsx`.
+- **Worksheet:** `Monthly`.
+- **Processed variable:** `brent_usd_per_barrel`.
+- **Source:** https://fred.stlouisfed.org/series/MCOILBRENTEU
 
-**Используемый показатель:** Общие доходы государственного бюджета Республики Казахстан, а не только республиканского бюджета.
+The published monthly observations are extracted directly from the source workbook. No additional averaging, interpolation, or smoothing is applied.
 
-**Единица измерения:** Тысячи тенге.
+### 3.2. USD/KZT Exchange Rate: 2016–2022
 
-Используются фактические годовые показатели исполнения бюджета. При обработке данных необходимо соблюдать единое определение доходов и документировать порядок учёта трансфертов, если он различается между отчётными формами.
+- **Provider:** National Bank of Kazakhstan.
+- **Frequency:** Monthly.
+- **Unit:** KZT per USD.
+- **Method:** Extraction of officially published monthly average exchange rates from annual statistical documents.
+- **Observations:** 84.
+- **Source:** https://nationalbank.kz/
 
-## 2. Независимые переменные
+**Raw files:**
 
-Для анализа заранее выбраны три экономических фактора: мировая цена нефти Brent, обменный курс USD/KZT и объём добычи нефти с газовым конденсатом.
+- `data/raw/usd_kzt_annual_avg_2016.pdf`
+- `data/raw/usd_kzt_annual_avg_2017.pdf`
+- `data/raw/usd_kzt_annual_avg_2018.pdf`
+- `data/raw/usd_kzt_annual_avg_2019.pdf`
+- `data/raw/usd_kzt_annual_avg_2020.pdf`
+- `data/raw/usd_kzt_annual_avg_2021.pdf`
+- `data/raw/usd_kzt_annual_avg_2022.pdf`
 
-### 2.1. Мировая цена нефти Brent
+Although the filenames contain `annual_avg`, the monthly values within these documents are used in V2.
 
-- **Источник:** Федеральный резервный банк Сент-Луиса, база FRED.
-- **Код ряда:** `DCOILBRENTEU`.
-- **Файл:** `data/raw/brent_usd_per_bbl_annual_avg.csv`.
-- **Период:** 2007–2025 годы.
-- **Единица измерения:** Доллары США за баррель.
-- **Обработка:** Используется среднегодовая арифметическая цена нефти Brent.
-- **Переменная модели:** `Brent_(t-1)`.
-- **Ссылка:** https://fred.stlouisfed.org/series/DCOILBRENTEU
+**Extraction script:** `src/monthly_v2_extract_fx.py`
 
-### 2.2. Обменный курс доллара США к тенге (USD/KZT)
+### 3.3. USD/KZT Exchange Rate: 2023–2025
 
-- **Источник:** Национальный банк Республики Казахстан.
-- **Файлы:** `data/raw/usd_kzt_annual_avg_2007*` — `data/raw/usd_kzt_annual_avg_2025*`.
-- **Период:** 2007–2025 годы.
-- **Единица измерения:** Тенге за один доллар США.
-- **Обработка:** Используется официальное среднегодовое значение обменного курса из годовой графы документа Национального банка. Курс на конец декабря и самостоятельно рассчитанное среднее из округлённых месячных значений не используются.
-- **Переменная модели:** `USDKZT_(t-1)`.
-- **Ссылка:** https://nationalbank.kz/
+- **Provider:** National Bank of Kazakhstan.
+- **Frequency:** Monthly.
+- **Unit:** KZT per USD.
+- **Method:** Extraction of officially published monthly average exchange rates from Excel workbooks.
+- **Observations:** 36.
+- **Source:** https://nationalbank.kz/
 
-### 2.3. Добыча нефти, включая газовый конденсат
+**Raw files:**
 
-- **Источник:** Бюро национальной статистики Республики Казахстан.
-- **Статистический материал:** Динамическая таблица промышленного производства за 1990–2025 годы.
-- **Основной файл:** `data/raw/extra_material_oil_output.xlsx`.
-- **Период исследования:** 2007–2025 годы.
-- **Лист Excel:** `горнодоб`.
-- **Используемый показатель:** «Нефть, включая конденсат газовый, тыс. тонн».
-- **Расположение показателя:** Строка 21.
-- **Дополнительные показатели для проверки:** Нефть отдельно (строка 31) и газовый конденсат отдельно (строка 40).
-- **Исходная единица измерения:** Тысячи тонн.
-- **Единица измерения в модели:** Миллионы тонн.
-- **Преобразование:** Значения в тысячах тонн делятся на 1000.
-- **Переменная модели:** `OilOutput_(t-1)`.
-- **Ссылка:** https://stat.gov.kz/ru/industries/business-statistics/stat-industrial-production/dynamic-tables/?period=year
+- `data/raw/usd_kzt_annual_avg_2023.xlsx`
+- `data/raw/usd_kzt_annual_avg_2024.xlsx`
+- `data/raw/usd_kzt_annual_avg_2025.xlsx`
 
-Для основного анализа используется единый статистический ряд добычи нефти с газовым конденсатом из файла `extra_material_oil_output.xlsx`. Это позволяет избежать объединения показателей из разных публикаций с потенциально различающимися определениями.
+**Extraction script:** `src/monthly_v2_extract_fx_excel.py`
 
-**Дополнительные архивные материалы:**
+The extracted monthly observations are combined with the 2016–2022 exchange rate series.
 
-- `data/raw/oil_output_million_tonnes_2007_2011.pdf`
-- `data/raw/oil_output_million_tonnes_2012_2016.rar`
-- `data/raw/oil_output_million_tonnes_2016_2020.zip`
-- `data/raw/oil_output_million_tonnes_2021.xlsx` — `data/raw/oil_output_million_tonnes_2025.xlsx`
+### 3.4. USD/KZT Exchange Rate: January–October 2026
 
-Дополнительные материалы сохраняются для проверки и сопоставления статистических значений. При обнаружении расхождений между публикациями они документируются, а не объединяются без объяснения.
+- **Provider:** National Bank of Kazakhstan.
+- **Original frequency:** Daily.
+- **Processed frequency:** Monthly.
+- **Unit:** KZT per USD.
+- **Observations:** 10 monthly values.
+- **Raw file:** `data/raw/Официальные (рыночные) курсы валют (1).xlsx`.
+- **Source:** https://nationalbank.kz/
 
-## 3. Обработка данных и подготовка к моделированию
+The monthly exchange rate is approximated using the arithmetic mean of available Monday–Friday daily exchange rate observations within each calendar month.
 
-Исходные показатели объединяются по календарным годам за период 2007–2025 годов.
+The resulting values are identified as `weekday_mean` rather than official published monthly averages.
 
-Итоговый набор данных содержит следующие переменные:
+**Extraction script:** `src/monthly_v2_extract_fx_2026.py`
 
-- `year` — год наблюдения;
-- `oil_tax_nf_thousand_kzt` — прямые нефтяные налоговые поступления в Национальный фонд, тыс. тенге;
-- `state_income_thousand_kzt` — доходы государственного бюджета, тыс. тенге;
-- `oil_tax_dependence_pct` — рассчитанный индикатор, %;
-- `brent_usd_per_bbl` — среднегодовая цена нефти Brent, долл./баррель;
-- `usdkzt_annual_avg` — среднегодовой курс USD/KZT;
-- `oil_output_million_tonnes` — добыча нефти с газовым конденсатом, млн тонн.
+## 4. Exchange Rate Aggregation Methodology
 
-**Расчёт зависимой переменной:**
+Two aggregation approaches were compared against officially published monthly average exchange rates using the overlapping period January 2021 – December 2025.
 
-`oil_tax_dependence_pct = 100 * oil_tax_nf_thousand_kzt / state_income_thousand_kzt`
+| Aggregation method | MAE (KZT) | RMSE (KZT) |
+|---|---:|---:|
+| Calendar-day mean | 0.2998 | 0.5170 |
+| Weekday mean | 0.1652 | 0.3308 |
 
-Для динамической модели дополнительно создаются переменные с лагом в один год:
+The weekday mean was selected because it produced smaller discrepancies relative to the official monthly reference series.
 
-- `oil_tax_dependence_lag1`
-- `brent_lag1`
-- `usdkzt_lag1`
-- `oil_output_lag1`
+The comparison used 60 overlapping monthly observations.
 
-**Исходный период:** 2007–2025 годы, 19 годовых наблюдений.
+**Methodology script:** `src/monthly_v2_fx_methodology.py`
 
-**Период моделирования:** 2008–2025 годы, 18 наблюдений после создания лагов.
+This approximation does not necessarily reproduce the National Bank's exact official aggregation procedure. Weekdays may include public holidays, and official publication conventions may differ.
 
-**Обучающая выборка:** 2008–2021 годы, 14 наблюдений.
+The aggregation method was selected using pre-test observations rather than the 2026 test-period forecast performance.
 
-**Тестовая выборка:** 2022–2025 годы, 4 наблюдения.
+## 5. Data Processing Pipeline
 
-### Спецификация модели ARDL
+The monthly dataset is constructed through the following stages:
 
-В исследовании используется простая динамическая регрессионная модель ARDL с одним лагом зависимой переменной и одним лагом каждого независимого фактора:
+1. Extract official monthly USD/KZT observations from PDF documents for 2016–2022.
+2. Extract official monthly USD/KZT observations from Excel workbooks for 2023–2025.
+3. Compare alternative exchange rate aggregation methods.
+4. Calculate monthly weekday-average exchange rates for January–October 2026.
+5. Extract monthly Brent prices from the FRED workbook.
+6. Merge Brent and exchange rate observations by calendar month.
+7. Construct the currency-adjusted oil price indicator.
+8. Calculate monthly percentage changes.
+9. Assign chronological training, validation, and test periods.
+10. Perform data quality and consistency checks.
 
-Y_t = α + φY_(t-1) + β₁Brent_(t-1) + β₂USDKZT_(t-1) + β₃OilOutput_(t-1) + ε_t
+**Dataset construction script:** `src/monthly_v2_build_dataset.py`
 
-Где:
+**Final processed dataset:** `data/processed/monthly_v2_oil_risk_dataset.csv`
 
-- **α** — константа;
-- **φ** — коэффициент при предыдущем значении индикатора;
-- **β₁, β₂, β₃** — коэффициенты при экономических факторах;
-- **ε_t** — случайная ошибка модели.
+## 6. Dataset Variables
 
-В качестве базовой модели для сравнения используется наивный прогноз:
+| Variable | Description | Unit |
+|---|---|---|
+| `month` | Monthly observation date | Date |
+| `brent_usd_per_barrel` | Monthly average Brent price | USD/barrel |
+| `usdkzt_kzt_per_usd` | Monthly average or approximated exchange rate | KZT/USD |
+| `oil_price_kzt_per_barrel` | Currency-adjusted Brent price | KZT/barrel |
+| Monthly percentage change | Change relative to the preceding month | % |
+| `split` | Chronological sample assignment | Category |
 
-Yhat_t = Y_(t-1)
+## 7. Chronological Data Partition
 
-Основным показателем качества прогноза является средняя абсолютная ошибка (MAE). Дополнительно рассчитывается корень из средней квадратичной ошибки (RMSE).
+| Sample | Period | Observations |
+|---|---|---:|
+| Training | January 2016 – December 2022 | 84 |
+| Validation | January 2023 – December 2025 | 36 |
+| Test | January 2026 – October 2026 | 10 |
+| Total | January 2016 – October 2026 | 130 |
 
-Оценивание коэффициентов проводится только после утверждения пререгистрации. Тестовая выборка не используется для подбора переменных, лагов и других параметров модели.
+The training sample supports initial model development and time-series diagnostics.
 
-## 4. Структура репозитория и воспроизводимость
+The validation sample is used to compare forecasting models, prediction interval methods, and early warning policies.
 
-Исходные документы, обработанные данные и программный код размещаются в репозитории GitHub.
+The test sample is used for formal evaluation of the frozen system. Test results are not used to reselect the final model.
 
-- `data/raw/` — оригинальные документы и исходные статистические данные;
-- `data/processed/` — подготовленные наборы данных для анализа;
-- `src/ingest.py` — скрипт для автоматического формирования обработанного набора данных;
-- `src/model.py` — скрипт для эконометрического анализа и проверки модели;
-- `model/artifact.json` — файл с результатами оценивания модели для использования в приложении;
-- `src/app.py` — интерактивное приложение на Streamlit;
-- `README.md` — инструкция по запуску и воспроизведению проекта.
+## 8. Data Quality Assurance
 
-На текущем этапе часть обработанных данных подготовлена вручную. В окончательной версии проекта скрипт `src/ingest.py` должен обеспечивать восстановление данных в `data/processed/` из исходных файлов `data/raw/` без зависимости от заранее подготовленного итогового Excel.
+The dataset construction process includes checks for:
 
-## 5. Качество данных и ограничения исследования
+- Unique monthly observation dates.
+- Continuous chronological coverage.
+- Correct sample sizes.
+- Missing and non-finite observations.
+- Positive Brent prices and exchange rates.
+- Consistent units of measurement.
+- Correct calculation of the target variable.
+- Chronological ordering of observations.
+- Consistency between historical data and forecast inputs.
 
-### 5.1. Предварительные версии отчётов
+Extreme historical observations are retained rather than removed or winsorized.
 
-Некоторые архивные отчёты Национального фонда имеют обозначение `draft` или относятся к предварительным публикациям, в частности за 2008, 2009, 2013, 2017 и 2020 годы.
+No full-sample normalization, interpolation, or future-dependent imputation is applied.
 
-Этот статус учитывается при описании источников и ограничений исследования.
+## 9. Data Availability and Publication Timing
 
-### 5.2. Различия между статистическими публикациями
+Monthly observation dates do not necessarily correspond to the dates on which the observations first became publicly available.
 
-Показатели добычи нефти могут отличаться между официальными публикациями из-за пересмотра статистики или особенностей методологии.
+Historical first-release dates and historical data vintages have not been fully reconstructed for either Brent prices or USD/KZT exchange rates.
 
-Для основной модели используется единый ряд Бюро национальной статистики. Альтернативные архивные материалы сохраняются для дополнительной проверки.
+Consequently:
 
-### 5.3. Ограниченный объём выборки
+- Observation dates are distinguished from publication dates.
+- Local file modification dates are not treated as official publication dates.
+- Unverified historical publication dates are not replaced with assumed dates.
+- The availability of previous-month observations at each historical forecast origin cannot be fully established.
+- Historical revisions cannot be completely ruled out.
 
-Исследование основано на 19 годовых наблюдениях. После создания лагированных переменных остаётся 18 наблюдений.
+A separate release calendar is intended to document available publication-date evidence and identify unresolved information gaps.
 
-Небольшой размер выборки ограничивает статистическую точность оценок и мощность диагностических тестов. Использование годовых данных с таким числом наблюдений согласовано с преподавателем.
+The historical evaluation is therefore classified as pseudo-out-of-sample rather than a fully real-time forecasting experiment.
 
-### 5.4. Сроки публикации статистики
+## 10. Data Leakage Prevention
 
-Годовые показатели могут публиковаться после завершения соответствующего календарного года.
+The forecasting pipeline applies chronological sample separation and expanding-window estimation.
 
-Поэтому исторические условные прогнозы с использованием фактически наблюдавшихся прошлогодних факторов нельзя автоматически считать прогнозами, которые были доступны в начале каждого года.
+For each historical forecast, model estimation uses observations preceding the forecasted month.
 
-### 5.5. Интерпретация результатов
+Additional safeguards include:
 
-Рассчитываемый индикатор не является официальной оценкой нефтяной зависимости бюджета.
+- Lagged explanatory variables in dynamic regression models.
+- Historical-only volatility calculations.
+- Prediction interval calibration using previous forecast errors.
+- Logistic regression scaling fitted within each historical training window.
+- Formal model and system selection before test evaluation.
+- SHA256 integrity checks for frozen experimental files.
 
-Модель ARDL используется для исследования статистических и прогностических взаимосвязей. Полученные коэффициенты не интерпретируются как доказательство причинно-следственного влияния.
+A static review of the six principal forecasting and data-processing scripts found no direct computational use of future observations in the examined forecasting operations.
 
-Все изменения исходных значений, обнаруженные пропуски и расхождения между источниками должны быть документированы. Оригинальные файлы сохраняются без изменения.
+All 19 files recorded in the frozen system manifest passed the SHA256 integrity verification.
 
----
+However, some test-period Brent observations had been displayed during earlier source inspection. The test period should therefore not be described as a completely blind holdout.
 
-# Подробные источники по годам (2007–2025)
+These safeguards do not eliminate unresolved publication-timing and historical-vintage risks.
 
-## 2007
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2007.pdf
-- Документ: Указ Президента РК от 08.07.2008 N 630
-- Ссылка:https://adilet.zan.kz/rus/docs/U080000630_?tab=download
-- Скачано: 08.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от предприятий нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
+## 11. Data Limitations
 
-### Отчёт об исполнении госбюджета
-- Файл: data/raw/budget_execution_2007.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54146?lang=ru&ysclid=mv9ha0wit429120002
-- Скачано: 08.10.2026
-- Где числа: лист «Отчёт», колонка «Исполнение…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
+### 11.1. Proxy Indicator
 
-## 2008
+The target measures currency-adjusted international oil price conditions rather than actual fiscal revenue or realized export prices in Kazakhstan.
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2008_draft.pdf
-- Документ: Постановление Правительства РК от 07.05.2009 № 645 «О проекте Указа Президента РК "Об утверждении отчета о формировании и использовании Национального фонда РК за 2008 год"»
-- Статус: проект отчёта, утверждённая версия не найдена
-- Ссылка: https://adilet.zan.kz/rus/docs/P090000645_?tab=download
-- Скачано: 09.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от предприятий нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 1 700 475 542 тыс. тенге
+### 11.2. Exchange Rate Methodology
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2008.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54150?lang=ru&ysclid=mvc5t5h4o8883096813
-- Скачано: 09.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 4 034 410 475,5384 тыс. тенге; трансферты 1 072 421 333 тыс. тенге
+Official monthly averages are used for 2016–2025, while weekday-average approximations are used for 2026. This introduces a methodological difference between historical and test-period exchange rate observations.
 
-## 2009
+### 11.3. Historical Data Revisions
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2009_draft.pdf
-- Документ: Постановление Правительства РК от 29.04.2010 № 366 «О проекте Указа Президента РК "Об утверждении отчета о формировании и использовании Национального фонда РК за 2009 год"»
-- Статус: проект отчёта, утверждённая версия не найдена
-- Ссылка: https://adilet.zan.kz/rus/docs/P100000366_?tab=download
-- Скачано: 09.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 1 371 362 802 тыс. тенге
+The available source files represent collected historical data rather than a complete archive of first-release data vintages.
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2009.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54151?lang=ru&ysclid=mvc5v1efm3614284935
-- Скачано: 09.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 3 505 344 693,779 тыс. тенге; трансферты 1 104 600 000 тыс. тенге
-- Примечание: в файлах за 2009-2010 колонка «Исполнение…» стоит правее, чем в 2007-2008; рядом колонки с планом, их не брать
+### 11.4. Limited Test Sample
 
-## 2010
+The final test sample contains only 10 monthly observations. Forecast accuracy comparisons and statistical significance tests should therefore be interpreted cautiously.
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2010.pdf
-- Документ: Указ Президента РК от 13.05.2011 № 80 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2010 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1100000080?tab=download
-- Скачано: 09.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 2 256 345 640 тыс. тенге
+### 11.5. Real-Time Availability
 
-## 2011
+A complete historical release calendar has not yet been verified. The retrospective forecasting results do not establish that every input would have been available at the corresponding real-world forecast origin.
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2011.pdf
-- Документ: Указ Президента РК от 03.05.2012 № 313 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2011 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1200000313?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 360 214 852 тыс. тенге
+## 12. Reproducibility and Data Preservation
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2011.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54157?lang=ru&ysclid=mvc64nlwic463976598
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 5 370 826 001,3399 тыс. тенге; трансферты 1 200 000 000 тыс. тенге
-- Примечание: в файлах исполнения бюджета колонка «Исполнение…» стоит правее колонок с планом; рядом колонки с планом, их не брать
+Original source files are retained in `data/raw/`.
 
-## 2012
+Processed datasets are stored in `data/processed/`, while data extraction, transformation, forecasting, and evaluation scripts are maintained in `src/`.
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2012.pdf
-- Документ: Указ Президента РК от 13.05.2013 № 566 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2012 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1300000566?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 411 930 969 тыс. тенге
+Model outputs and diagnostic results are stored in `outputs/monthly_v2/`.
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2012.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54160?lang=ru&ysclid=mvc66o0x3b117822834
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 5 813 003 449,748 тыс. тенге; трансферты 1 380 000 000 тыс. тенге
+The frozen model selection and system configuration are recorded in:
 
-## 2013
+- `outputs/monthly_v2/point_model_selection.json`
+- `outputs/monthly_v2/system_selection.json`
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2013_draft.pdf
-- Документ: Постановление Правительства РК от 28.04.2014 № 406 «О проекте Указа Президента РК "Об утверждении отчета о формировании и использовании Национального фонда РК за 2013 год"»
-- Статус: проект отчёта, утверждённая версия не найдена
-- Ссылка: https://adilet.zan.kz/rus/docs/P1400000406?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 396 515 722 тыс. тенге
+The original annual research documentation is preserved separately to maintain transparency regarding the evolution of the project.
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2013.xls
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54161?lang=ru&ysclid=mvc6at1mtc527021480
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 6 382 352 924,3509 тыс. тенге; трансферты 1 405 500 000 тыс. тенге
+## 13. Related Documentation
 
-## 2014
+- `DATA_V2.md` — dataset construction and data quality.
+- `PREREGISTRATION_V2.md` — forecasting methodology and selection protocol.
+- `MODEL_CARD_V2.md` — model specifications, intended use, and limitations.
+- `RESULTS_V2.md` — validation, test, and robustness results.
+- `docs/archive/SOURCES_ANNUAL_V0.md` — archived documentation of the original annual fiscal revenue project.
 
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2014.pdf
-- Документ: Указ Президента РК от 15.06.2015 № 39 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2014 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1500000039?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 467 394 959 тыс. тенге
+## 14. References
 
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2014.xlsx
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54372?lang=ru&ysclid=mvc6c7xdf629116811
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 7 321 276 656,6416 тыс. тенге; трансферты 1 955 000 000 тыс. тенге
-
-## 2015
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2015.pdf
-- Документ: Указ Президента РК от 15.06.2016 № 282 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2015 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1600000282?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 1 613 152 949 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2015.xlsx
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54375?lang=ru&ysclid=mvc6dq6bno699621967
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 7 634 804 909,6353 тыс. тенге; трансферты 2 456 416 963 тыс. тенге
-
-## 2016
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2016.pdf
-- Документ: Указ Президента РК от 07.06.2017 № 495 «Об утверждении отчета о формировании и использовании Национального фонда РК за 2016 год»
-- Ссылка: https://adilet.zan.kz/rus/docs/U1700000495?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местный бюджет)»
-- Значение: 1 130 056 792 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2016.xlsx
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/30461?lang=ru&ysclid=mvc6fvb49k115158836
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 9 308 485 186,6841 тыс. тенге; трансферты 2 855 574 097,44 тыс. тенге
-- Примечание: сначала был загружен файл по состоянию на 1 августа 2016 (консолидированный, 7 месяцев), он не годится и заменён годовым отчётом
-
-## 2017
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2017_draft.pdf
-- Документ: Постановление Правительства РК от 24.05.2018 № 288 «О проекте Указа Президента РК "Об утверждении отчета о формировании и использовании Национального фонда РК за 2017 год"»
-- Статус: проект отчёта, утверждённая версия не найдена
-- Ссылка: https://adilet.zan.kz/rus/docs/P1800000288?tab=download
-- Скачано: 10.10.2026
-- Где число: Раздел 1, стр. 2, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местный бюджет)»
-- Значение: 2 001 135 951 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2017.xlsx
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54311?lang=ru&ysclid=mvc6hwb2vi532221953
-- Скачано: 10.10.2026
-- Где числа: лист «Отчет», колонка «Исполнение поступлений бюджета…», строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 11 567 691 455,0801 тыс. тенге; трансферты 4 414 317 412,6 тыс. тенге
-
-## 2018
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2018.xlsx
-- Документ: Отчёт о формировании и использовании Национального фонда Республики Казахстан за 2018 год (табличная форма; реквизиты утверждения в имеющемся файле не установлены)
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/26493?lang=ru&ysclid=mvcfvn7vl6210970980
-- Скачано: 11.10.2026
-- Где число: лист «2018», ячейка C7; составляющие показателя — C9:C15
-- Значение: 3 200 814 177 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2018.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2018 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54709?lang=ru&ysclid=mvcfphg5k9269100579
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 10 808 572 891,3908 тыс. тенге; трансферты 2 600 000 000 тыс. тенге
-
-## 2019
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2019.pdf
-- Документ: Отчёт о формировании и использовании Национального фонда Республики Казахстан за 2019 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/49697?ysclid=mvcfw865fi420090345&lang=ru
-- Скачано: 11.10.2026
-- Где число: страницы 24–25 PDF, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 2 837 206 845 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2019.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2019 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/54721?lang=ru&ysclid=mvcfxuhc8y156150174
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 12 758 479 181,3212 тыс. тенге; трансферты 3 070 000 000 тыс. тенге
-
-## 2020
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2020_draft.pdf
-- Документ: Постановление Правительства Республики Казахстан от 7 июня 2021 года № 384 «О проекте Указа Президента Республики Казахстан "Об утверждении отчета о формировании и использовании Национального фонда Республики Казахстан за 2020 год"»
-- Статус: проект отчёта, утверждённая версия не найдена
-- Ссылка: https://adilet.zan.kz/rus/docs/P2100000384?tab=download
-- Скачано: 11.10.2026
-- Где число: таблица отчёта, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 1 400 987 515 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2020.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2020 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/652562?lang=ru&ysclid=mvcg3k2mwy990543218
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 14 521 190 822,9917 тыс. тенге; трансферты 4 770 000 000 тыс. тенге
-
-## 2021
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2021.docx
-- Документ: Информация об отчёте о формировании и использовании Национального фонда Республики Казахстан за 2021 год (отчёт утверждён Указом Президента РК от 20 июня 2022 года № 935)
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/326566?lang=ru&ysclid=mvcg5dyy4j945911027
-- Скачано: 11.10.2026
-- Где число: таблица 1, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 2 605 146 854 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2021.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2021 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/652603?lang=ru&ysclid=mvcg9ac51g974289429
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 15 847 431 145,5485 тыс. тенге; трансферты 4 499 953 162 тыс. тенге
-
-## 2022
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2022.docx
-- Документ: Отчёт о формировании и использовании Национального фонда Республики Казахстан за 2022 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/498507?lang=ru&ysclid=mvcgoqajob412038682
-- Скачано: 11.10.2026
-- Где число: таблица 1, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 6 398 366 444 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2022.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2022 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/653043?lang=ru&ysclid=mvcgls7syy364981112
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 20 248 100 503,0502 тыс. тенге; трансферты 4 580 000 000 тыс. тенге
-
-## 2023
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2023.xlsx
-- Документ: Отчёт о формировании и использовании Национального фонда Республики Казахстан за 2023 год (табличная форма)
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/677412?lang=ru&ysclid=mvcgp4xvjv432441211
-- Скачано: 11.10.2026
-- Где число: лист «1.01.2024», ячейка C7; составляющие показателя — C9:C15
-- Значение: 4 557 417 578 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2023.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2023 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/691913?lang=ru&ysclid=mvcgq251cx246509184
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 24 917 246 139,965 тыс. тенге; трансферты 4 000 000 000 тыс. тенге
-
-## 2024
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2024.pdf
-- Документ: Отчёт о формировании и использовании Национального фонда Республики Казахстан за 2024 год
-- Ссылка: https://nationalbank.kz/ru/page/National-Fund-Report?ysclid=mvcgr2xys7505357300
-- Скачано: 11.10.2026
-- Где число: страница 3, пункт 2.1, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 808 971 479 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2024.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2024 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/872771?lang=ru&ysclid=mvcgs3b5ks283262733
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 27 132 164 967,5629 тыс. тенге; трансферты 5 600 000 000 тыс. тенге
-
-## 2025
-
-### Отчёт Нацфонда (нефтяные налоги)
-- Файл: data/raw/nf_report_2025.pdf
-- Документ: Отчёт о формировании и использовании средств Национального фонда Республики Казахстан за 2025 год, утверждённый Указом Президента Республики Казахстан от 25 июня 2026 года № 1328
-- Ссылка: https://nationalbank.kz/ru/page/National-Fund-Report?ysclid=mvcgr2xys7505357300
-- Скачано: 11.10.2026
-- Где число: страница 4, пункт 2.1, строка «прямые налоги от организаций нефтяного сектора (за исключением налогов, зачисляемых в местные бюджеты)»
-- Значение: 3 725 236 090 тыс. тенге
-
-### Отчёт об исполнении государственного бюджета
-- Файл: data/raw/budget_execution_2025.xlsx
-- Документ: Отчёт об исполнении государственного бюджета Республики Казахстан за 2025 год
-- Ссылка: https://www.gov.kz/org/minfin/documents/details/1038584?lang=ru&ysclid=mvcgu2ab8j599607265
-- Скачано: 11.10.2026
-- Где числа: колонка фактического исполнения поступлений бюджета, строки «I. ДОХОДЫ» и «Поступления трансфертов»
-- Значения: доходы 29 871 047 819,8312 тыс. тенге; трансферты 5 250 000 000 тыс. тенге
+Federal Reserve Bank of St. Louis. (n.d.). *Crude oil prices: Brent – Europe (MCOILBRENTEU).* FRED. https://fred.stlouisfed.org/series/MCOILBRENTEU
+
+National Bank of Kazakhstan. (n.d.). *Official exchange rates and historical exchange rate statistics.* https://nationalbank.kz/
+
+U.S. Energy Information Administration. (n.d.). *Petroleum and other liquids: Spot prices.* https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm
