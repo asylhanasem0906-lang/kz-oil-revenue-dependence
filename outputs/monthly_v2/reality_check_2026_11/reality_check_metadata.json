@@ -1,0 +1,19 @@
+{
+    "forecast_month": "2026-11",
+    "brent_actual": 95.66,
+    "brent_source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MCOILBRENTEU",
+    "brent_retrieval_date_reported": "2026-12-04",
+    "brent_input_method": "Manually recorded from observed FRED CSV output",
+    "fx_actual": 450.8123809523809,
+    "fx_method": "weekday_mean",
+    "fx_calendar_observations": 30,
+    "fx_weekday_observations": 21,
+    "actual_target": 43124.712361904756,
+    "forecast_source_sha256": "abb43a0b3161da6d74c6ecfb194074d4761bdf77119d22eaf8aa9ead3bb566d3",
+    "fx_source_sha256": "4e5c9d9b525db3983c3bee389f0a6cbdf6a103a4c782da9b83c5cd83b0337cb9",
+    "evaluated_at_utc": "2026-12-03T19:29:21.615309+00:00",
+    "prospective_verified": false,
+    "first_release_date_verified": false,
+    "model_reselection_performed": false,
+    "limitations": "The forecast was generated after the target month ended. Issuance before first publication has not been independently verified."
+}
