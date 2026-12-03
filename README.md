@@ -1,162 +1,265 @@
-# Kazakhstan Oil-Revenue Dependence Monitor
+# Kazakhstan Oil Price Risk Monitor — V2
 
-An **offline-capable local Streamlit dashboard** describing the relationship between Kazakhstan's annual oil-sector tax receipts into the National Fund and state-budget income. The repository contains annual observations for **2007–2025**, an explanatory first-difference regression, saved model results, and a comparison against a naive forecasting benchmark.
+## 1. Project Overview
 
-> **Important:** The indicator is a *constructed ratio*, not an official measure of Kazakhstan's total oil dependence. It does **not** include every category of oil-related government revenue. The regression reports statistical associations, not causal effects, and it did **not** beat the naive benchmark on held-out RMSE.
+The Kazakhstan Oil Price Risk Monitor is an economic forecasting and decision-support system developed for the Data Analysis and Economic Forecasting course at KBTU.
 
-## 1. Quick start (Windows / PowerShell)
+The project combines time-series forecasting, econometric diagnostics, benchmark comparison, uncertainty estimation, and economic risk assessment.
 
-**Requirements:** Python 3.10+ (Python 3.10 was used in development), a browser, and the files from this repository. Internet access is needed to install dependencies initially; the dashboard uses local files after installation.
+Its objective is to support monthly monitoring of external oil price risks affecting Kazakhstan.
 
-Open a terminal **in the repository's root folder** (the one containing `app.py` and `requirements.txt`), then run:
+## 2. Research Question
+
+Can historical Brent oil prices and USD/KZT exchange rates be used to forecast currency-adjusted oil prices and support economic risk monitoring?
+
+The target indicator is defined as:
+
+**Y(t) = Brent(t) × USD/KZT(t)**
+
+The resulting indicator is expressed in KZT per barrel.
+
+It represents external oil price conditions rather than actual government oil revenues, National Fund inflows, or fiscal dependence.
+
+## 3. Data
+
+| Parameter | Description |
+|---|---|
+| Frequency | Monthly |
+| Historical period | January 2016 – October 2026 |
+| Total observations | 130 |
+| Training sample | 84 observations |
+| Validation sample | 36 observations |
+| Test sample | 10 observations |
+| Forecast horizon | One month ahead |
+| Additional reality check | November 2026 |
+
+### Official Data Sources
+
+- Federal Reserve Economic Data (FRED): https://fred.stlouisfed.org/series/MCOILBRENTEU
+- National Bank of Kazakhstan: https://nationalbank.kz/
+
+Published monthly exchange rate averages are used for 2016–2025. The 2026 exchange rate observations are constructed using weekday averages of official daily exchange rates.
+
+Detailed data sources and methodological decisions are documented in SOURCES.md and DATA_V2.md.
+
+## 4. Econometric Methodology
+
+The analytical backend includes:
+
+- Descriptive statistical analysis.
+- Augmented Dickey-Fuller and KPSS stationarity tests.
+- Stationarity robustness analysis.
+- Structural break testing.
+- Autocorrelation and partial autocorrelation analysis.
+- Seasonal decomposition.
+- Rolling volatility analysis.
+- Comparison of 16 forecasting specifications.
+- Expanding-window rolling-origin backtesting.
+- Asymmetric forecasting loss.
+- Volatility-adjusted prediction intervals.
+- Early warning model evaluation.
+- Residual diagnostics and statistical robustness testing.
+
+Model selection was formally frozen before test evaluation.
+
+Historical evaluation is classified as pseudo-out-of-sample because historical first-release dates and data vintages remain incompletely verified.
+
+## 5. Selected Forecasting System
+
+| Component | Selected specification |
+|---|---|
+| Point forecasting model | AR(1) |
+| Primary benchmark | Naive |
+| Secondary benchmark | Seasonal Naive |
+| Prediction interval | Volatility-adjusted |
+| Nominal interval coverage | 80% |
+| Warning policy | Always Alert |
+| Primary selection metric | Mean Asymmetric Absolute Loss |
+
+Forecast overestimation receives twice the penalty assigned to underestimation.
+
+The selected warning policy reflects conservative risk preferences but does not demonstrate predictive discrimination.
+
+## 6. Main Results
+
+### Validation Performance
+
+The AR(1) model achieved a 4.22% improvement in mean asymmetric absolute loss relative to the ordinary naive benchmark.
+
+### Test Performance
+
+| Model | MAE | RMSE | MAAL |
+|---|---:|---:|---:|
+| Naive | 5,482.59 | 6,849.58 | 7,030.81 |
+| Seasonal Naive | 11,036.84 | 12,965.14 | 12,116.85 |
+| AR(1) | 5,550.62 | 6,923.50 | 6,945.69 |
+
+The selected AR(1) model achieved approximately 1.21% lower asymmetric loss than the ordinary naive benchmark during testing.
+
+However, the naive benchmark performed better under MAE and RMSE.
+
+Statistical testing did not establish significant superiority of AR(1) over the ordinary naive benchmark.
+
+### Prediction Intervals
+
+| Method | Test coverage |
+|---|---:|
+| Empirical | 40% |
+| Volatility-adjusted | 80% |
+
+The volatility-adjusted interval covered eight of the ten test observations.
+
+### November 2026 Reality Check
+
+| Indicator | Value |
+|---|---:|
+| AR(1) forecast | 55,209.33 KZT/barrel |
+| Lower interval boundary | 46,154.57 KZT/barrel |
+| Upper interval boundary | 68,140.41 KZT/barrel |
+| Actual target | 43,124.71 KZT/barrel |
+| Actual monthly change | -22.78% |
+| Interval coverage | No |
+| Best-performing model | Seasonal Naive |
+
+The November observation demonstrates the limitations of the forecasting system during substantial market shocks.
+
+This evaluation is a post-sample new-observation check rather than a verified prospective forecasting experiment.
+
+## 7. Repository Structure
+
+- `data/raw/` — original source files.
+- `data/processed/` — processed analytical datasets.
+- `src/` — data processing, forecasting, diagnostics, and evaluation scripts.
+- `outputs/monthly_v2/` — V2 analytical results, forecasts, visualizations, and evaluation outputs.
+- `outputs/monthly_v2/artifact.json` — unified V2 results artifact.
+- `model/` — legacy model artifacts.
+- `app.py` — existing Streamlit application.
+- `requirements.txt` — Python dependencies.
+
+## 8. Installation
+
+Clone the repository and switch to the V2 development branch after it has been published to GitHub.
+
+```bash
+git clone https://github.com/asylhanasem0906-lang/kz-oil-revenue-dependence.git
+cd kz-oil-revenue-dependence
+git checkout model-improvement-v2
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows PowerShell:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+.\.venv\Scripts\Activate.ps1
 ```
 
-Open the local URL printed in the terminal (typically `http://localhost:8501`). To stop the server, press **Ctrl+C** in the terminal.
+Install dependencies:
 
-If `python` is not recognized, install Python and reopen the terminal. If the first launch fails, check that `data/processed/master_dataset.csv` and `model/artifact.json` exist.
-
-## 2. Indicator definition
-
-For each calendar year *t*:
-
-```text
-Y_t (%) = 100 × OilTaxNF_t / StateIncome_t
+```bash
+pip install -r requirements.txt
 ```
 
-- **OilTaxNF:** direct taxes from oil-sector organizations received by the National Fund, in thousand KZT.
-- **StateIncome:** reported state-budget income, in thousand KZT.
-- **Y:** an annual **ratio**, reported in percent. Its annual difference is measured in **percentage points**.
+## 9. Backend Artifact
 
-The numerator and denominator do **not** represent a complete consolidated-budget oil/non-oil decomposition. Do not describe `Y` as the share of *all* oil revenue in *all* government revenue. Detailed provenance and limitations are recorded in [`SOURCES.md`](SOURCES.md).
+The unified V2 artifact is located at:
 
-## 3. Project structure
+`outputs/monthly_v2/artifact.json`
 
-```text
-app.py                                  Streamlit presentation; reads cached data and saved artifact
-requirements.txt                        Pinned Python dependencies
-README.md                               Installation, reproduction, and limitations
-SOURCES.md                              Original sources, transformations, and qualifications
-data/raw/                                Archived source materials and source-derived input CSVs
-  raw_manual_input.csv                  Manually transcribed fiscal values with documented sources
-  brent_usd_per_bbl_annual_avg.csv     Annual Brent series
-  usd_kzt_annual_avg_input.csv          Annual FX series
-  extra_material_oil_output.xlsx        Oil-production source table
-data/processed/
-  master_dataset.csv                    Canonical dataset used by the dashboard
-  master_macro_dataset_2007_2025_UPDATED.xlsx  Earlier analysis dataset (used by model scripts)
-src/
-  ingest.py                              Rebuilds canonical CSV from source-derived inputs
-  dataset.py                             Loads and validates canonical CSV for the dashboard
-  build_artifact.py                      Fits explanatory difference regression; exports artifact
-  difference_backtest.py                Creates held-out forecasts / comparison CSV
-  model_comparison.py                   Other exploratory backtests
-  stationarity.py, first_differences.py ADF / KPSS exploratory checks
-  diagnostics.py, robustness.py         Other diagnostic / robustness checks
-  ...                                   Additional exploration and verification scripts
-model/artifact.json                      Saved coefficients, covariance, diagnostics, forecast scores
-outputs/
-  backtest_forecasts.csv
-  backtest_scores.csv
-  difference_backtest.csv
+It contains:
+
+- Historical economic data.
+- Selected forecasting specifications.
+- Validation and test results.
+- Prediction intervals.
+- Warning system performance.
+- Econometric diagnostics.
+- Statistical robustness results.
+- Version comparison results.
+- November reality check.
+- Methodological limitations.
+- Source file SHA256 hashes.
+
+To regenerate the artifact from existing analytical outputs:
+
+```bash
+python src/monthly_v2_build_artifact.py
 ```
 
-## 4. Refresh data and rebuild model
+Artifact generation is separated from model estimation.
 
-The committed snapshot is sufficient for normal dashboard use; **do not fit models inside `app.py`**.
+The artifact can be consumed by the frontend without retraining forecasting models during normal application use.
 
-To regenerate the *canonical* processed CSV from the committed source-derived inputs:
+## 10. Application and Development Status
 
-```powershell
-python src/ingest.py
+The existing Streamlit application can be launched using:
+
+```bash
+streamlit run app.py
 ```
 
-To regenerate the held-out difference-model forecast CSV and the JSON artifact:
+The current application represents the legacy project implementation.
 
-```powershell
-python src/difference_backtest.py
-python src/build_artifact.py
-```
+The V2 analytical backend and unified artifact have been developed separately. Integration of the V2 artifact into the application remains a frontend development task.
 
-**Current pipeline limitation:** `ingest.py` writes `data/processed/master_dataset.csv`, whereas `build_artifact.py` currently reads the *separate* `data/processed/master_macro_dataset_2007_2025_UPDATED.xlsx`. These two data representations agree for the current committed 2007–2025 series, but they are **not yet wired into a single end-to-end rebuild**. If values are updated, reconcile both datasets and rebuild the artifact before displaying new numbers; otherwise, the website could show a newer headline beside older coefficients. Do not claim that `ingest.py` alone rebuilds every result.
+The main branch should remain unchanged until the updated application has been integrated and tested.
 
-Source downloads in `data/raw/` are archival evidence; the present ingestion script uses source-derived CSV/XLSX inputs rather than automatically re-extracting every original PDF or budget report. The extraction and verification history is explained in `SOURCES.md`.
+## 11. Documentation
 
-## 5. What the dashboard shows
+| Document | Purpose |
+|---|---|
+| DECISION_MEMO_V2.md | Practical decision context |
+| DATA_V2.md | Dataset and processing methodology |
+| SOURCES.md | Official data sources |
+| PREREGISTRATION_V2.md | Experimental methodology |
+| MODEL_CARD_V2.md | Model specification and limitations |
+| RESULTS_V2.md | Analytical findings |
+| RELEASE_CALENDAR_V2.md | Data availability limitations |
+| RELEASE_CALENDAR_V2.csv | Historical release calendar |
+| FORECAST_LEDGER_V2.md | Forecast recording methodology |
+| ledger.csv | Historical forecast records |
+| REALITY_CHECK_V2.md | November 2026 evaluation |
+| AI_USE.md | AI assistance disclosure |
 
-The sidebar contains five sections:
+## 12. Reproducibility and Research Integrity
 
-1. **Overview:** latest year and ratio, yearly changes, historical chart, and selected source variables.
-2. **Regression & Drivers:** saved first-difference model, coefficient uncertainty, fitted-versus-observed change decomposition, and available diagnostics.
-3. **Scenario Analysis:** illustrative response to a hypothetical change in the annual Brent price, with a **95% confidence interval for the conditional mean** computed using the artifact's covariance matrix. This is **not** a future-outcome prediction interval or causal simulation.
-4. **Model Comparison & Backtesting:** saved out-of-sample accuracy and forecasts for 2022–2025.
-5. **Key Findings & Sources:** indicator definition, provenance, and interpretation limits.
+The project preserves original data sources, analytical scripts, model selection records, and evaluation outputs.
 
-The site reads local processed data and `model/artifact.json`; it **does not run regression estimation on page load**. It identifies the snapshot as cached. Some optional sections, including detailed stationarity and robustness tables, may display a missing-results notice because those fields are not yet part of the current artifact.
+The frozen V2 system includes SHA256 hashes for 19 files.
 
-## 6. Model and evaluation
+Historical forecasts are evaluated using expanding historical estimation windows.
 
-The saved explanatory model is:
+No model reselection was performed following formal test evaluation.
 
-```text
-ΔY_t = α + β × ΔBrent_t + ε_t
-```
+Historical release timing and data vintages have not been fully reconstructed. Therefore, the project does not claim that all potential forms of data leakage have been eliminated.
 
-It uses **18 annual differences (2008–2025)**, derived from 19 observations. Annual Brent changes are contemporaneous, so the coefficients **must not** be represented as a verified one-year-ahead forecast using future Brent prices.
+## 13. Limitations
 
-For the separately evaluated **one-year-ahead** difference-model forecast, the code uses the *previous year's* Brent change to avoid test-year information leakage. The held-out period is **2022–2025**. Published saved results (percentage points):
+- The target is a proxy for external oil price conditions rather than direct fiscal revenues.
+- The final test sample contains only ten observations.
+- Historical release dates and data vintages remain incompletely verified.
+- The selected model does not consistently outperform the naive benchmark.
+- Prediction intervals may fail during extreme market shocks.
+- The selected warning policy does not demonstrate predictive discrimination.
+- The November reality check is not a verified prospective forecast.
+- The January 2027 prospective experiment has been deferred.
 
-| Method | MAE | RMSE |
-|---|---:|---:|
-| Naive: next Y equals previous Y | 8.5724 | **10.3384** |
-| Lagged-Brent difference forecast | 8.5515 | 11.3004 |
+## 14. Future Development
 
-The naive method achieved **lower held-out RMSE**; this negative finding is intentional and should be disclosed in the demonstration and technical note. Four test observations are insufficient for strong claims about long-run predictive superiority.
+- Complete V2 frontend integration.
+- Improve the automated data update workflow.
+- Conduct prospective forecast evaluation.
+- Improve historical release-date documentation.
+- Investigate alternative risk warning methods using additional observations.
 
-The original level regressions showed serial correlation; the first-difference regression's Breusch–Godfrey test did not reject the null at 5%, but this is not proof of independent errors. Tests for unit roots, structural changes, and specification stability are especially uncertain with such a small annual sample.
+## 15. Academic Use
 
-## 7. Offline use and error handling
+This project was developed for educational and research purposes.
 
-After packages are installed, disconnecting the network should not prevent the app from reading the **committed cached CSV and JSON artifact**. It labels the data as an offline cached snapshot, not live government data.
+The forecasting system is intended to support economic monitoring and analytical decision-making rather than provide automatic fiscal policy recommendations.
 
-Error-handling checks:
-
-- Temporarily rename `model/artifact.json`: the app should show a clear missing-model message. Restore the name afterward.
-- Temporarily rename `data/processed/master_dataset.csv`: the app should show a missing-dataset message. Restore the name afterward.
-- The optional backtest detail CSV can be missing: summary scores should still be available from the artifact, with a warning.
-
-These are **manual acceptance checks**; the repository should still be tested from a fresh ZIP / clone on a different computer before submission. The page-load-time target is **under three seconds from cached data**; measure this locally rather than assuming it is met.
-
-## 8. Reproducibility checklist (before submission)
-
-- [ ] Install pinned dependencies on a clean machine without manual package fixes.
-- [ ] Start the app using the two commands in §1 within the instructor's time limit.
-- [ ] Verify current ratio, unit, reference year, and latest change are visible without scrolling.
-- [ ] Measure cached page rendering time (target: <3 seconds).
-- [ ] Check three displayed model contributions against `model/artifact.json`.
-- [ ] Move the scenario slider and verify output and uncertainty reflect the saved covariance.
-- [ ] Disconnect the network and reload; cached data must be clearly labeled.
-- [ ] Rename the model artifact and reload; a readable warning must appear.
-- [ ] Verify there is no hard-coded headline in `app.py` and no regression call in the presentation path.
-- [ ] Check Git history for credentials and personal/sensitive files; record the peer replication receipt.
-
-Suggested numeric reproduction tolerance for the displayed indicator: **±0.01 percentage points** (subject to team confirmation).
-
-## 9. Known limitations and outstanding submission work
-
-- Indicator omits additional oil-related public revenues and is **not** the official aggregate oil-revenue share.
-- Annual frequency and the **19-observation exception** were reportedly approved by the instructor; document that approval in the technical note.
-- Some historical National Fund documents are labeled *draft* in the source archive (including 2008, 2009, 2013, 2017, and 2020). Verify vintage/status and document remaining uncertainty.
-- The current source-derived fiscal table includes manually transcribed inputs; verify the original reports before relying on every year.
-- Some regression diagnostics and robustness outputs are not yet serialized into `model/artifact.json`.
-- Current source-to-model rebuild is not a single unified pipeline (see §4).
-- A final technical note (maximum four pages), appendix of full diagnostics and robustness tests, APA references, AI-use disclosure, contribution statements, and independent replication receipt must still be assembled and validated before submission.
-
-## 10. References, reuse, and authorship
-
-See [`SOURCES.md`](SOURCES.md) for the official data sources and references. Python packages are listed in `requirements.txt` and their respective licenses apply. **Before submitting:** list any externally copied code with its original URL, license, and affected files/lines, where applicable. Each member should identify and sign their personal contributions. Declare substantive AI assistance and independently verified results in the technical-note annex as required by the instructor.
-
-**Repository:** https://github.com/asylhanasem0906-lang/kz-oil-revenue-dependence
+AI-assisted development is disclosed in AI_USE.md.
