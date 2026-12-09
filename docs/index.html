@@ -4264,45 +4264,106 @@ function downloadData(rows,filename) {
    =================================================== */
 
 const annualFiscal = [
-
-    [2007,1037094009,2887873930,258045336.3],
-    [2008,1700475542,4034410476,1072421333],
-    [2009,1371362802,3505344694,1104600000],
-    [2010,2256345640,4299132215,1200000000],
-    [2011,3360214852,5370826001,1200000000],
-    [2012,3411930969,5813003450,1380000000],
-    [2013,3396515722,6382352924,1405500000],
-    [2014,3467394959,7321276657,1955000000],
-    [2015,1613152949,7634804910,2456416963],
-    [2016,1130056792,9308485187,2855574097],
-    [2017,2001135951,11567691455,4414317413],
-    [2018,3200814177,10808572891,2600000000],
-    [2019,2837206845,12758479181,3070000000],
-    [2020,1400987515,14521190823,4770000000],
-    [2021,2605146854,15847431146,4499953162],
-    [2022,6398366444,20248100503,4580000000],
-    [2023,4557417578,24917246140,4000000000],
-    [2024,3808971479,27132164968,5600000000],
-    [2025,3725236090,29871047820,5250000000]
-
-].map(([year,oil,income,transfers])=>({
-
+    [
+        2007,
+        1037094009,
+        2887873930
+    ],
+    [
+        2008,
+        1700475542,
+        4034410476
+    ],
+    [
+        2009,
+        1371362802,
+        3505344694
+    ],
+    [
+        2010,
+        2256345640,
+        4299132215
+    ],
+    [
+        2011,
+        3360214852,
+        5370826001
+    ],
+    [
+        2012,
+        3411930969,
+        5813003450
+    ],
+    [
+        2013,
+        3396515722,
+        6382352924
+    ],
+    [
+        2014,
+        3467394959,
+        7321276657
+    ],
+    [
+        2015,
+        1613152949,
+        7634804910
+    ],
+    [
+        2016,
+        1130056792,
+        9308485187
+    ],
+    [
+        2017,
+        2001135951,
+        11567691455
+    ],
+    [
+        2018,
+        3200814177,
+        10808572891.3908
+    ],
+    [
+        2019,
+        2837206845,
+        12758479181.3212
+    ],
+    [
+        2020,
+        1400987515,
+        14521190822.9917
+    ],
+    [
+        2021,
+        2605146854,
+        15847431145.5485
+    ],
+    [
+        2022,
+        6398366444,
+        20248100503.0502
+    ],
+    [
+        2023,
+        4557417578,
+        24917246139.965
+    ],
+    [
+        2024,
+        3808971479,
+        27132164967.5629
+    ],
+    [
+        2025,
+        3725236090,
+        29871047819.8312
+    ]
+].map(([year,oil,income])=>({
     year,
-
     oil_tax_nf_thousand_kzt:oil,
-
     state_income_thousand_kzt:income,
-
-    state_transfers_thousand_kzt:transfers,
-
-    Y_share_pct:
-
-        100*oil/(income-transfers+oil),
-
-    Y_ratio_pct:
-
-        100*oil/income
-
+    Y_share_pct:100*oil/income
 }));
 
 
@@ -4338,7 +4399,7 @@ dependence = function() {
 
         "Oil remains economically important.",
 
-        "Our annual indicator compares National Fund oil taxes with adjusted public revenue resources."
+        "Our annual indicator compares direct National Fund oil tax receipts with state budget income. It is a constructed ratio, not an official revenue share."
 
     )
 
@@ -4360,9 +4421,7 @@ dependence = function() {
 
         <p class="source">
 
-            Source: archived annual dataset,
-            2007–2025, previous website artifact.
-            Original workbook verification remains pending.
+            Source: master_macro_dataset_2007_2025_UPDATED.xlsx (2007–2025). All 19 ratios were checked against the archived workbook. Original fiscal source vintages for 2008, 2009, 2013, 2017 and 2020 remain flagged for verification.
 
         </p>
 
@@ -4410,8 +4469,7 @@ dependence = function() {
         <p>
 
             Oil dependence indicator = National Fund oil taxes
-            divided by (state income − state transfers +
-            National Fund oil taxes), multiplied by 100.
+            divided by state budget income, multiplied by 100.
 
         </p>
 
@@ -6787,8 +6845,7 @@ methods = function() {
 
             Historical context is based on KazMunayGas
             and other industry sources.
-            The annual fiscal data come from the
-            archived previous website artifact.
+            The annual fiscal data are from the archived team workbook. Five fiscal source vintages remain flagged for independent verification.
 
         </p>
 
@@ -6840,8 +6897,7 @@ methods = function() {
 
         <p class="source">
 
-            A complete external-source evidence ledger
-            remains to be documented.
+            The evidence ledger is available in the repository. Independent verification of flagged source vintages remains outstanding.
 
         </p>
 
@@ -6983,6 +7039,49 @@ render = function() {
 };
 
 /* END OF NEW ANALYTICAL PAGES */
+
+
+/* FINAL DOCUMENTATION AND DECISION SUPPORT */
+const repoV2 = "https://github.com/asylhanasem0906-lang/kz-oil-revenue-dependence/blob/model-improvement-v2/";
+function docLink(path,label){return `<a href="${repoV2}${path}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;}
+const marketBeforeFinal = market;
+market = function(){
+    const quality = panel("Why these data?", `
+        ${bars([["Annual · 2007–2025",19],["Monthly V1",60],["Monthly V2",130]])}
+        <p class="source">Observation counts, not comparable forecasting accuracy. V2 has 116.67% more observations than V1.</p>
+        ${technical("Exchange-rate aggregation and quality checks",`
+            ${table(["FX method","MAE (KZT/USD)","RMSE"],[["Calendar-day average","0.299784","0.516976"],["Weekday average","0.165166","0.330789"]])}
+            <p>Weekday averaging reduced MAE by 44.90% against published monthly averages over 60 overlapping months. It approximates 2026 FX; holidays are not explicitly excluded.</p>
+            <p>130 consecutive monthly observations; no missing Brent, FX or target values were reported. The first percentage change is missing by construction. Extreme movements were retained to preserve risk information.</p>
+            ${table(["Month","Target change"],[["March 2020","−37.23%"],["April 2020","−39.58%"],["May 2020","+54.06%"],["June 2020","+31.94%"],["March 2022","+38.15%"]])}
+            <p class="source">${docLink("DATA_V2.md","Data documentation")} · ${docLink("outputs/monthly_v2/fx_methodology_metrics.csv","FX comparison results")}</p>
+        `)}
+    `);
+    return marketBeforeFinal().replace('<div class="next-story">',quality+'<div class="next-story">');
+};
+const riskBeforeFinal = riskPage;
+riskPage = function(){
+    const brief=panel("Decision Desk — archived November 2026 case",`
+        <p>For an economic or fiscal risk analyst: decide whether to increase monitoring or commission stress tests after monthly data become available. This is an illustrative research case, not a documented institutional decision.</p>
+        ${grid(metric("Central forecast",money(F.forecast)),metric("80% forecast range",money(F.lower_80)+" – "+money(F.upper_80)),metric("Downside risk",esc(F.downside_risk)))}
+        ${insight(`<strong>Action under the research rule</strong><p>${riskAction(F.lower_change_pct)} The lower bound is a downside signal, not a probability of a crisis.</p>`)}
+        ${riskScale()}
+        <p>Without KAZOIL, routine monitoring is an assumed comparison, not an observed practice. Analysts may benefit from structured risk reviews; unnecessary alerts consume staff time. Forecast overestimation costs ${P.overestimation_cost}:1 and missed warnings cost ${P.missed_event_cost}:1 relative to false alarms (assumed weights).</p>
+        <p class="source">Historical evidence only; verified prospective issuance and a confirmed dated stakeholder decision remain outstanding. ${docLink("DECISION_MEMO_V2.md","Decision memo")}</p>
+        <button class="secondary-button" onclick="go('scenario')">Test a downside scenario →</button>
+    `);
+    return riskBeforeFinal().replace('<div class="feature-result">',brief+'<div class="feature-result">');
+};
+const methodsBeforeFinal=methods;
+methods=function(){
+    const library=panel("Research documents & reproducibility",`
+        ${table(["Research stage","Status"],[["Frozen V2 experiment","Archived; preserve original results"],["Public frontend","Static website using V2 JSON"],["November check","Post-sample; not verified prospective"],["Full raw-data update pipeline","Not yet demonstrated"]])}
+        <div class="controls">${docLink("README.md","README")} ${docLink("ledger/evidence_ledger.csv","Evidence ledger")} ${docLink("tests/acceptance.md","Acceptance tests")} ${docLink("DATA_V2.md","Data methodology")} ${docLink("MODEL_CARD_V2.md","Model card")} ${docLink("FORECAST_LEDGER_V2.md","Forecast ledger")} ${docLink("PREREGISTRATION_V2.md","Pre-registration")} ${docLink("REALITY_CHECK_V2.md","Reality check")} ${docLink("AI_USE.md","AI disclosure")}</div>
+        <p>From a repository clone, serve the website with <code>python3 -m http.server 8000 --directory docs</code>. The existing artifact builder consolidates saved outputs; it does not retrain models or ingest new data. The full one-command update and acceptance results remain to be demonstrated.</p>
+        <p class="source">Annual fiscal workbook: ${docLink("data/processed/master_macro_dataset_2007_2025_UPDATED.xlsx","Archived workbook")} · ${docLink("docs/archive/SOURCES_ANNUAL_V0.md","Annual source documentation")}.</p>
+    `);
+    return methodsBeforeFinal().replace('<div class="story-end">',library+'<div class="story-end">');
+};
 
 start();
 
