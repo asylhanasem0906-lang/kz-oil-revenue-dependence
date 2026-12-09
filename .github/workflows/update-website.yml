@@ -1,0 +1,42 @@
+
+name: Update KAZOIL Website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build V2 artifact
+        run: python src/monthly_v2_build_artifact.py
+
+      - name: Synchronize website
+        run: |
+          mkdir -p docs/model
+          python -m json.tool outputs/monthly_v2/artifact.json > docs/model/artifact.json
+
+      - name: Save website updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/model/artifact.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update KAZOIL website artifact"
+            git push
+          fi
