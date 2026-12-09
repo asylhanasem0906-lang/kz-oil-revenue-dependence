@@ -1,0 +1,6992 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAZOIL | Economic Intelligence</title>
+<link rel="icon" href="data:,">
+
+<style>
+
+:root {
+    --bg: #0e100f;
+    --sidebar: #151816;
+    --panel: #191c19;
+    --border: #30342e;
+    --gold: #dda747;
+    --text: #f4f1e9;
+    --muted: #a9ada3;
+    --green: #75c5b8;
+    --red: #ef9784;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 40px 22px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 12px 0 45px;
+}
+
+.side-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+nav button {
+    padding: 15px 12px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    transition: .2s;
+}
+
+nav button:hover {
+    background: #22251f;
+    color: var(--text);
+}
+
+nav button.active {
+    color: var(--gold);
+    border-left-color: var(--gold);
+    background: #29261d;
+}
+
+.journey {
+    margin-top: 35px;
+}
+
+.progress {
+    background: #363a32;
+    height: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressFill {
+    background: var(--gold);
+    width: 14.28%;
+    height: 100%;
+    transition: .3s;
+}
+
+#chapterCount {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.side-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.side-footer div {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.side-footer strong {
+    color: var(--gold);
+}
+
+/* MAIN */
+
+main {
+    margin-left: 255px;
+    padding: 35px 5%;
+    min-height: 100vh;
+    max-width: 1800px;
+}
+
+.page {
+    animation: appear .35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 82vh;
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    padding: 65px 45px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,9,9,.93),
+            rgba(8,9,9,.55) 65%,
+            rgba(8,9,9,.25)
+        ),
+        linear-gradient(
+            0deg,
+            #080909,
+            transparent 60%
+        ),
+        url("oil.jpg") center / cover no-repeat,
+        linear-gradient(
+            135deg,
+            #17120e,
+            #78351d,
+            #101210
+        );
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.5vw, 78px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 17px;
+    max-width: 650px;
+    color: #dedbd3;
+    line-height: 1.9;
+}
+
+.primary-button {
+    color: #10110f;
+    background: var(--gold);
+    padding: 15px 24px;
+    border-radius: 6px;
+    border: none;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.primary-button:hover {
+    background: #edc274;
+}
+
+.secondary-button {
+    color: var(--gold);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: 7px;
+}
+
+.secondary-button:hover {
+    border-color: var(--gold);
+}
+
+/* EDITORIAL STORYTELLING */
+
+.story {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.story h2 {
+    font-size: clamp(32px, 4vw, 53px);
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    max-width: 850px;
+    margin: 20px 0 30px;
+}
+
+.story p {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.lead {
+    font-size: 21px !important;
+    line-height: 1.9;
+    color: var(--text) !important;
+}
+
+.drop-cap:first-letter {
+    float: left;
+    font-size: 65px;
+    line-height: 1;
+    font-weight: bold;
+    color: var(--gold);
+    padding: 8px 12px 0 0;
+}
+
+.history-intro {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.big-year {
+    color: var(--gold);
+    font-size: clamp(65px, 9vw, 120px);
+    letter-spacing: -5px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.year-caption {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+.pullquote {
+    border-left: 3px solid var(--gold);
+    padding: 15px 30px;
+    margin: 40px 0;
+    max-width: 900px;
+    font-size: clamp(23px, 3vw, 35px);
+    line-height: 1.5;
+    color: var(--text);
+}
+
+/* HISTORY TIMELINE */
+
+.timeline {
+    position: relative;
+    margin: 45px 0 20px;
+    border-left: 1px solid #6d5733;
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 25px;
+    padding: 0 0 45px 30px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 10px;
+    left: -6px;
+    box-shadow: 0 0 15px #dda74744;
+}
+
+.timeline-year {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.timeline-content h3 {
+    font-size: 21px;
+    margin: 0 0 8px;
+}
+
+.timeline-content p {
+    font-size: 15px;
+    margin: 0;
+}
+
+/* OIL FIELDS */
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.field {
+    min-height: 260px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    background:
+        linear-gradient(145deg,#29251c,#161916);
+    transition: .25s;
+}
+
+.field:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.field-number {
+    font-size: 40px;
+    color: #796440;
+    font-weight: bold;
+}
+
+.field h3 {
+    color: var(--gold);
+    font-size: 24px;
+    margin: 15px 0 8px;
+}
+
+.field p {
+    font-size: 14px;
+}
+
+/* ECONOMIC CHANNELS */
+
+.channels {
+    margin: 40px 0;
+}
+
+.channel {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.channel strong {
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.channel h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.channel p {
+    margin: 5px 0;
+}
+
+.audience {
+    margin: 30px 0;
+}
+
+.audience-item {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.audience-item h3 {
+    color: var(--gold);
+    font-size: 21px;
+}
+
+/* END OF STORY */
+
+.story-end {
+    background:
+        linear-gradient(125deg,#29251a,#161916);
+    border: 1px solid #665231;
+    border-radius: 15px;
+    padding: 45px;
+    margin-top: 45px;
+}
+
+.story-end h2 {
+    font-size: clamp(30px,4vw,48px);
+    line-height: 1.2;
+}
+
+/* OTHER PAGES */
+
+.page-header {
+    padding: 30px 0;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+    font-size: clamp(38px,4.5vw,65px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    max-width: 900px;
+}
+
+h2 {
+    font-size: 32px;
+    line-height: 1.3;
+}
+
+h3 {
+    line-height: 1.4;
+}
+
+p {
+    color: var(--muted);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(170px,1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.metric {
+    padding: 23px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    min-width: 0;
+}
+
+.metric small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric strong {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(25px,3vw,36px);
+    line-height: 1.3;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.metric p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 22px 0;
+    min-width: 0;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.insight {
+    background: #24231b;
+    padding: 20px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    margin: 25px 0;
+}
+
+.source {
+    font-size: 11px !important;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* CHARTS */
+
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.controls label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+select {
+    padding: 10px 14px;
+    background: #22251f;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 90px;
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+    font-size: 12px;
+}
+
+.bar-track {
+    height: 15px;
+    background: #353931;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    background: var(--gold);
+}
+
+/* TABLES */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--gold);
+}
+
+details {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SIMULATOR */
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 25px 0 10px;
+}
+
+.slider-label strong {
+    color: var(--gold);
+}
+
+input[type=range] {
+    accent-color: var(--gold);
+    width: 100%;
+}
+
+.risk-low {
+    color: var(--green) !important;
+}
+
+.risk-moderate {
+    color: var(--gold) !important;
+}
+
+.risk-high {
+    color: var(--red) !important;
+}
+
+.risk-scale {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.risk-scale div {
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 8px;
+}
+
+.low {
+    color: var(--green);
+    background: #75c5b814;
+}
+
+.moderate {
+    color: var(--gold);
+    background: #dda74715;
+}
+
+.high {
+    color: var(--red);
+    background: #ef978415;
+}
+
+.page-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    margin-top: 45px;
+}
+
+.footer {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 40px;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media(max-width:1000px) {
+
+    .sidebar {
+        width: 220px;
+        padding: 30px 15px;
+    }
+
+    main {
+        margin-left: 220px;
+        padding: 25px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .history-intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 40px 30px;
+    }
+}
+
+@media(max-width:650px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 18px 15px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        margin: 6px 0 20px;
+    }
+
+    nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    nav button {
+        white-space: nowrap;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+    }
+
+    nav button.active {
+        border-bottom-color: var(--gold);
+    }
+
+    .journey,
+    .side-footer,
+    .side-label {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 28px 20px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .story {
+        padding: 40px 0;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding-left: 20px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .metric, .panel {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 23px;
+    }
+
+    .story-end {
+        padding: 25px;
+    }
+
+    .bar-row {
+        grid-template-columns: 95px 1fr 65px;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .risk-scale {
+        font-size: 11px;
+    }
+
+    .page-navigation button {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">KAZOIL<span>.</span></div>
+    <div class="subtitle">Economic Intelligence</div>
+
+    <div class="side-label">RESEARCH JOURNEY</div>
+
+    <nav id="navigation"
+         aria-label="Research chapters"></nav>
+
+    <div class="journey">
+
+        <div class="side-label">
+            YOUR RESEARCH JOURNEY
+        </div>
+
+        <div class="progress">
+            <div id="progressFill"></div>
+        </div>
+
+        <p id="chapterCount"></p>
+
+    </div>
+
+    <div class="side-footer">
+
+        <div>
+            Kazakhstan Oil Research<br>
+            <strong>Research Version 2.0</strong><br>
+            The Decision Desk
+        </div>
+
+    </div>
+
+</aside>
+
+<main id="app">
+
+    <p>Loading research...</p>
+
+</main>
+
+<script>
+
+/* DATA */
+
+const $ = id => document.getElementById(id);
+
+const pages = [
+    ["overview","Overview"],
+    ["dependence","Economic Dependence"],
+    ["market","Market Dynamics"],
+    ["forecast","Forecasting"],
+    ["risk","Risk Monitoring"],
+    ["scenario","Scenario Simulator"],
+    ["methods","Conclusions & Data"]
+];
+
+let D, M, V, T, S, P, F, R, I, W, last;
+
+function fmt(v,d=2) {
+
+    if(v == null || !Number.isFinite(Number(v)))
+        return "—";
+
+    return Number(v).toLocaleString("en-US",{
+        minimumFractionDigits:d,
+        maximumFractionDigits:d
+    });
+}
+
+const money = v => "₸"+fmt(v,0);
+
+const clean = v => String(v ?? "—")
+    .replace(/^M\d+_|^W\d+_/,"")
+    .replaceAll("_"," ")
+    .replace(/^AR1$/,"AR(1)");
+
+const esc = v => String(v ?? "—").replace(
+    /[&<>"']/g,
+    c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]
+);
+
+const find = (rows,key,value) =>
+    rows.find(r => r[key] === value);
+
+const source = path => `
+    <p class="source">
+        Source: model/artifact.json → ${esc(path)}
+    </p>
+`;
+
+function metric(label,value,description="") {
+
+    return `
+        <div class="metric">
+            <small>${esc(label)}</small>
+            <strong>${value}</strong>
+            <p>${esc(description)}</p>
+        </div>
+    `;
+}
+
+function grid(...items) {
+
+    return `
+        <div class="metrics">
+            ${items.join("")}
+        </div>
+    `;
+}
+
+function panel(title,body) {
+
+    return `
+        <div class="panel">
+            <h3>${title}</h3>
+            ${body}
+        </div>
+    `;
+}
+
+function insight(body) {
+
+    return `<div class="insight">${body}</div>`;
+}
+
+function header(number,title,description) {
+
+    return `
+        <div class="page-header">
+            <div class="eyebrow">${number}</div>
+            <h1>${title}</h1>
+            <p>${description}</p>
+        </div>
+    `;
+}
+
+function table(headers,rows) {
+
+    return `
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        ${headers.map(h =>
+                            `<th scope="col">${esc(h)}</th>`
+                        ).join("")}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows.map(row => `
+                        <tr>
+                            ${row.map(v =>
+                                `<td>${esc(v)}</td>`
+                            ).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+
+            </table>
+
+        </div>
+    `;
+}
+
+function bars(rows) {
+
+    rows = rows.filter(r =>
+        r[1] != null && Number.isFinite(Number(r[1]))
+    );
+
+    const max = Math.max(
+        1,...rows.map(r => Math.abs(r[1]))
+    );
+
+    return rows.map(r => `
+        <div class="bar-row">
+
+            <span>${esc(r[0])}</span>
+
+            <div class="bar-track">
+                <div class="bar-fill"
+                    style="width:${Math.abs(r[1])/max*100}%">
+                </div>
+            </div>
+
+            <span>${fmt(r[1],1)}</span>
+
+        </div>
+    `).join("");
+}
+
+/* SVG CHART */
+
+function chart(id,labels,series,description) {
+
+    if(!$(id)) return;
+
+    const w=850,h=310;
+    const l=85,r=30,t=25,b=45;
+
+    const values = series.flatMap(s => s.values)
+        .filter(Number.isFinite);
+
+    if(!values.length || !labels.length) {
+
+        $(id).textContent = "No observations available.";
+        return;
+    }
+
+    let min=Math.min(...values);
+    let max=Math.max(...values);
+
+    if(min===max) max++;
+
+    const padding=(max-min)*.08;
+
+    min-=padding;
+    max+=padding;
+
+    const x=i=>l+i*(w-l-r)/
+        Math.max(1,labels.length-1);
+
+    const y=v=>t+(max-v)*(h-t-b)/(max-min);
+
+    let axes="";
+
+    for(let i=0;i<=4;i++) {
+
+        const v=min+(max-min)*i/4;
+
+        axes+=`
+            <line x1="${l}" y1="${y(v)}"
+                  x2="${w-r}" y2="${y(v)}"
+                  stroke="#363a32"/>
+
+            <text x="${l-10}" y="${y(v)+4}"
+                  fill="#a9ada3" font-size="12"
+                  text-anchor="end">
+                  ${fmt(v,0)}
+            </text>
+        `;
+    }
+
+    const step=Math.max(1,Math.ceil(labels.length/6));
+
+    labels.forEach((v,i)=>{
+
+        if(i%step===0 || i===labels.length-1) {
+
+            axes+=`
+                <text x="${x(i)}" y="${h-10}"
+                      text-anchor="middle"
+                      fill="#a9ada3" font-size="11">
+                      ${esc(String(v).slice(0,7))}
+                </text>
+            `;
+        }
+    });
+
+    const paths=series.map(s=>{
+
+        let d="";
+        let started=false;
+
+        s.values.forEach((v,i)=>{
+
+            if(!Number.isFinite(v)) {
+                started=false;
+                return;
+            }
+
+            d+=`${started?"L":"M"}${x(i)},${y(v)} `;
+            started=true;
+        });
+
+        return `
+            <path d="${d}"
+                  fill="none"
+                  stroke="${s.color}"
+                  stroke-width="2.5"
+                  ${s.dash?'stroke-dasharray="7 5"':""}/>
+
+            ${s.values.map((v,i)=>
+                Number.isFinite(v)
+                ? `<circle cx="${x(i)}" cy="${y(v)}"
+                    r="${labels.length>40?2:3}"
+                    fill="${s.color}">
+                    <title>
+                    ${esc(labels[i])}: ${fmt(v)}
+                    </title>
+                   </circle>`
+                : ""
+            ).join("")}
+        `;
+
+    }).join("");
+
+    $(id).innerHTML=`
+
+        <svg class="chart"
+             viewBox="0 0 ${w} ${h}"
+             role="img"
+             aria-label="${esc(description)}">
+
+            <title>${esc(description)}</title>
+
+            ${axes}
+            ${paths}
+
+        </svg>
+
+        <div class="legend">
+
+            ${series.map(s=>`
+                <span style="color:${s.color}">
+                    ${s.dash?"– –":"━"} ${esc(s.name)}
+                </span>
+            `).join("")}
+
+        </div>
+    `;
+}
+
+/* ===================================================
+   PAGE 1 — OVERVIEW: EDITORIAL STORYTELLING
+   =================================================== */
+
+function overview() {
+
+    const history = [
+
+        [
+            "1899",
+            "The beginning",
+            "The first oil fountain at Karashungul in the Atyrau region marked the beginning of Kazakhstan's oil industry."
+        ],
+
+        [
+            "1911",
+            "From discovery to industry",
+            "Development of the Dossor field established commercial oil production and brought international attention to western Kazakhstan."
+        ],
+
+        [
+            "1930s–70s",
+            "The industrial era",
+            "Oil production expanded through new fields, pipelines and industrial infrastructure during the Soviet period."
+        ],
+
+        [
+            "1979",
+            "The giant discoveries",
+            "The discovery of Tengiz and Karachaganak opened a new chapter in the country's petroleum history."
+        ],
+
+        [
+            "1991",
+            "A new economic direction",
+            "Independence created opportunities for international investment and new partnerships in the energy sector."
+        ],
+
+        [
+            "1993",
+            "The Tengiz partnership",
+            "The establishment of Tengizchevroil connected one of Kazakhstan's largest oil projects with international investment and technology."
+        ],
+
+        [
+            "2000",
+            "A discovery beneath the Caspian",
+            "The discovery of Kashagan expanded the country's long-term petroleum development opportunities."
+        ],
+
+        [
+            "2001",
+            "Connecting Kazakhstan to global markets",
+            "The Caspian Pipeline Consortium began transporting oil through its export pipeline system."
+        ],
+
+        [
+            "2016",
+            "A new offshore chapter",
+            "Production restarted at Kashagan, bringing an important offshore project into sustained operation."
+        ],
+
+        [
+            "2026",
+            "Beyond extraction",
+            "Our research explores how an oil-producing economy can better understand international price exposure, exchange rate movements and forecasting uncertainty."
+        ]
+    ];
+
+    return `
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Kazakhstan · Economics · Data Science
+            </div>
+
+            <h1>
+                The price of oil.<br>
+
+                <span>
+                    The future of<br>
+                    Kazakhstan.
+                </span>
+            </h1>
+
+            <p>
+                Every barrel carries a story.
+                A story of discovery, industrial development,
+                economic transformation and uncertainty.
+                This is the story of Kazakhstan and its black gold.
+            </p>
+
+            <button class="primary-button"
+                onclick="document.getElementById('beginning')
+                .scrollIntoView({behavior:'smooth'})">
+
+                Explore the story ↓
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- THE BEGINNING -->
+
+    <section class="story" id="beginning">
+
+        <div class="eyebrow">
+            01 / Where it all began
+        </div>
+
+        <h2>
+            Before oil became an economic force,
+            it was a discovery.
+        </h2>
+
+        <div class="history-intro">
+
+            <div>
+
+                <div class="big-year">1899</div>
+
+                <div class="year-caption">
+                    KARASHUNGUL · ATYRAU
+                </div>
+
+            </div>
+
+            <div>
+
+                <p class="lead drop-cap">
+                    The story of Kazakhstan's oil began
+                    in the western steppe, near the
+                    shores of the Caspian Sea.
+                </p>
+
+                <p>
+                    The oil fountain at Karashungul marked
+                    the beginning of an industry that would
+                    eventually transform the country's
+                    economic landscape.
+                </p>
+
+                <p>
+                    What began as geological exploration
+                    developed into a major industrial sector.
+                    New oil fields, transport infrastructure
+                    and investment gradually connected the
+                    region to wider energy markets.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="pullquote">
+
+            A discovery beneath the steppe would
+            eventually help shape the economic
+            identity of an entire nation.
+
+        </div>
+
+        <p class="source">
+
+            Historical source:
+
+            <a href="https://www.kmg.kz/en/company/history/"
+               target="_blank" rel="noopener">
+
+                KazMunayGas — History
+
+            </a>
+
+        </p>
+
+    </section>
+
+    <!-- HISTORY TIMELINE -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            02 / A journey through time
+        </div>
+
+        <h2>
+            From the first oil well
+            to international energy markets.
+        </h2>
+
+        <p class="lead">
+
+            More than a century of exploration,
+            technological progress and economic change
+            shaped the industry we know today.
+
+        </p>
+
+        <div class="timeline">
+
+            ${history.map(([year,title,text])=>`
+
+                <div class="timeline-item">
+
+                    <div class="timeline-year">
+                        ${year}
+                    </div>
+
+                    <div class="timeline-content">
+
+                        <h3>${title}</h3>
+                        <p>${text}</p>
+
+                    </div>
+
+                </div>
+
+            `).join("")}
+
+        </div>
+
+        <p class="source">
+
+            Historical references:
+
+            <a href="https://www.kmg.kz/en/company/history/"
+               target="_blank" rel="noopener">
+                KazMunayGas
+            </a>
+
+            ·
+
+            <a href="https://emba.kz/en/news/istoriya-kompanii"
+               target="_blank" rel="noopener">
+                Embamunaigas
+            </a>
+
+            ·
+
+            <a href="https://www.cpc.ru/EN/"
+               target="_blank" rel="noopener">
+                Caspian Pipeline Consortium
+            </a>
+
+        </p>
+
+    </section>
+
+    <!-- MAJOR OIL FIELDS -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            03 / The giants beneath the steppe
+        </div>
+
+        <h2>
+            Three fields that changed
+            Kazakhstan's energy landscape.
+        </h2>
+
+        <div class="fields">
+
+            <div class="field">
+
+                <div class="field-number">01</div>
+
+                <h3>Tengiz</h3>
+
+                <small>Atyrau Region</small>
+
+                <p>
+                    A giant oil field discovered in 1979,
+                    central to Kazakhstan's petroleum
+                    development and international investment.
+                </p>
+
+            </div>
+
+            <div class="field">
+
+                <div class="field-number">02</div>
+
+                <h3>Karachaganak</h3>
+
+                <small>West Kazakhstan Region</small>
+
+                <p>
+                    A major oil and gas condensate field
+                    that contributes to the country's
+                    energy production and export capacity.
+                </p>
+
+            </div>
+
+            <div class="field">
+
+                <div class="field-number">03</div>
+
+                <h3>Kashagan</h3>
+
+                <small>North Caspian Sea</small>
+
+                <p>
+                    A major offshore discovery whose
+                    development reflects the technological
+                    complexity of modern oil extraction.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p>
+
+            Together, these projects illustrate how
+            Kazakhstan's oil industry evolved from
+            regional exploration into internationally
+            connected energy production.
+
+        </p>
+
+        <p class="source">
+
+            Source:
+
+            <a href="https://www.kmg.kz/en/company/history/"
+               target="_blank" rel="noopener">
+                KazMunayGas
+            </a>
+
+        </p>
+
+    </section>
+
+    <!-- ECONOMIC IMPORTANCE -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            04 / More than a natural resource
+        </div>
+
+        <h2>
+            Oil is not simply a commodity.
+            It is an economic connection.
+        </h2>
+
+        <p class="lead">
+
+            For an oil-producing country, international
+            energy markets can influence economic
+            opportunities, public finances and the
+            domestic currency.
+
+        </p>
+
+        <div class="channels">
+
+            <div class="channel">
+
+                <strong>01</strong>
+
+                <div>
+
+                    <h3>International trade</h3>
+
+                    <p>
+                        Oil exports connect Kazakhstan
+                        to international demand and global
+                        commodity price movements.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="channel">
+
+                <strong>02</strong>
+
+                <div>
+
+                    <h3>Government finances</h3>
+
+                    <p>
+                        Oil-related taxes and public
+                        financial arrangements create
+                        a connection between petroleum
+                        activity and fiscal resources.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="channel">
+
+                <strong>03</strong>
+
+                <div>
+
+                    <h3>Currency dynamics</h3>
+
+                    <p>
+                        Export income and international
+                        capital flows can interact with
+                        exchange rate movements.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="channel">
+
+                <strong>04</strong>
+
+                <div>
+
+                    <h3>Economic development</h3>
+
+                    <p>
+                        Energy investment can support
+                        infrastructure, employment and
+                        industrial development, while
+                        commodity dependence introduces risks.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- THE PROBLEM -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            05 / The challenge
+        </div>
+
+        <h2>
+            What happens when
+            the price of oil changes?
+        </h2>
+
+        <p class="lead">
+
+            Kazakhstan cannot control the international
+            price of Brent crude oil. Yet changes in
+            global energy markets can have consequences
+            for its domestic economy.
+
+        </p>
+
+        <p>
+
+            Understanding this exposure is more complicated
+            than simply looking at the price of one barrel
+            in US dollars.
+
+        </p>
+
+        <p>
+
+            The exchange rate matters too. A decline in
+            the dollar-denominated oil price can be partly
+            offset by a weaker tenge when the same barrel
+            is valued in domestic currency.
+
+        </p>
+
+        <div class="pullquote">
+
+            The question is not only how much oil costs,
+            but what that price means for Kazakhstan.
+
+        </div>
+
+        <p>
+
+            This uncertainty is the starting point of
+            our research. Rather than claiming to predict
+            the entire economy, we focus on a measurable
+            indicator of external oil price conditions.
+
+        </p>
+
+    </section>
+
+    <!-- PURPOSE -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            06 / Why we built KAZOIL
+        </div>
+
+        <h2>
+            Turning economic uncertainty
+            into understandable information.
+        </h2>
+
+        <p class="lead">
+
+            KAZOIL was created to make economic forecasting
+            and oil market risk more accessible, transparent
+            and useful for decision-making.
+
+        </p>
+
+        <p>
+
+            Our research connects historical market data,
+            statistical methods and economic interpretation
+            to study the local-currency value of Brent oil.
+
+        </p>
+
+        <p>
+
+            We examine whether forecasting methods can
+            provide useful information about future
+            oil price conditions and where these
+            methods may fail.
+
+        </p>
+
+        <p>
+
+            The objective is not to promise perfect
+            predictions. It is to help users understand
+            the evidence, recognise uncertainty and
+            prepare for adverse scenarios.
+
+        </p>
+
+        <div class="insight">
+
+            <strong>Our research question</strong>
+
+            <p>
+
+                How can historical Brent prices and
+                exchange rate observations support
+                monthly monitoring of Kazakhstan's
+                external oil price exposure?
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- AUDIENCE -->
+
+    <section class="story">
+
+        <div class="eyebrow">
+            07 / Who is this for?
+        </div>
+
+        <h2>
+            Built for people who need
+            to understand economic risk.
+        </h2>
+
+        <div class="audience">
+
+            <div class="audience-item">
+
+                <h3>Economic and fiscal risk analysts</h3>
+
+                <p>
+                    The primary intended users.
+                    The research supports decisions about
+                    whether to maintain routine monitoring,
+                    conduct additional analysis or
+                    prepare downside stress tests.
+                </p>
+
+            </div>
+
+            <div class="audience-item">
+
+                <h3>Financial researchers</h3>
+
+                <p>
+                    Users interested in commodity prices,
+                    exchange rates, time-series forecasting
+                    and uncertainty assessment.
+                </p>
+
+            </div>
+
+            <div class="audience-item">
+
+                <h3>Students and academics</h3>
+
+                <p>
+                    Learners exploring how economic theory,
+                    statistical methods and real-world
+                    data can be connected.
+                </p>
+
+            </div>
+
+            <div class="audience-item">
+
+                <h3>Anyone curious about Kazakhstan</h3>
+
+                <p>
+                    No advanced statistical knowledge
+                    is required to understand the main
+                    economic story.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="source">
+
+            These are intended users of the academic
+            product, not confirmed institutional clients.
+
+        </p>
+
+    </section>
+
+    <!-- RESEARCH JOURNEY -->
+
+    <div class="story-end">
+
+        <div class="eyebrow">
+            The story continues
+        </div>
+
+        <h2>
+            From history to evidence.
+            From evidence to decisions.
+        </h2>
+
+        <p>
+
+            Now that we understand how oil became
+            part of Kazakhstan's economic identity,
+            we can explore the relationship between
+            global markets and domestic economic exposure.
+
+        </p>
+
+        <button class="primary-button"
+                onclick="go('dependence')">
+
+            Continue to Economic Dependence →
+
+        </button>
+
+    </div>
+
+    `;
+}
+
+/* ===================================================
+   PAGE 2 — ECONOMIC DEPENDENCE
+   =================================================== */
+
+function dependence() {
+
+    return header(
+
+        "02 / Economic Dependence",
+
+        "How global oil markets reach the domestic economy.",
+
+        "Understanding the transmission mechanism between international commodity prices and local currency exposure."
+
+    )
+
+    + `<p class="lead">
+
+        Kazakhstan's exposure to international oil markets
+        cannot be understood through the Brent price alone.
+        The exchange rate changes the domestic currency
+        value of each benchmark barrel.
+
+    </p>`
+
+    + grid(
+
+        metric(
+            "Reference Brent",
+            "$"+fmt(last.brent_usd_per_barrel),
+            "USD per barrel"
+        ),
+
+        metric(
+            "Reference exchange rate",
+            fmt(last.usdkzt_kzt_per_usd),
+            "KZT per US dollar"
+        ),
+
+        metric(
+            "Currency-adjusted price",
+            money(last.oil_price_kzt_per_barrel),
+            "KZT per barrel"
+        )
+
+    )
+
+    + panel(
+
+        "The local value of oil changes over time",
+
+        `<div id="annualChart"></div>
+
+        <p>
+            Annual averages are calculated using available
+            monthly observations. The final year is incomplete.
+        </p>
+
+        ${source("dataset.historical_data")}`
+
+    )
+
+    + insight(`
+
+        <strong>The economic mechanism</strong>
+
+        <p>
+            When Brent prices fall, depreciation of the
+            tenge can partly offset the decline in the
+            local-currency value of oil.
+        </p>
+
+    `)
+
+    + `<section class="story">
+
+        <div class="eyebrow">
+            Interpretation
+        </div>
+
+        <h2>
+            Market exposure is not the same
+            as government revenue.
+        </h2>
+
+        <div class="two-columns">
+
+            <div>
+
+                <h3>Our research indicator</h3>
+
+                <p>
+                    Brent price multiplied by USD/KZT
+                    represents the local-currency value
+                    of a benchmark barrel of oil.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Actual oil revenue</h3>
+
+                <p>
+                    Government revenue additionally
+                    depends on production, exports,
+                    taxation, contracts and fiscal policy.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="source">
+
+            The original V2 artifact does not contain the
+            annual fiscal revenue dataset. No government
+            revenue ratio is estimated on this page.
+
+        </p>
+
+    </section>`;
+}
+
+/* ===================================================
+   PAGE 3 — MARKET DYNAMICS
+   =================================================== */
+
+function market() {
+
+    return header(
+
+        "03 / Market Dynamics",
+
+        "Two markets. One economic exposure.",
+
+        "Explore the evolution of Brent prices, USD/KZT and their combined local-currency value."
+
+    )
+
+    + grid(
+
+        metric("Monthly observations",M.length),
+
+        metric(
+            "First month",
+            esc(D.dataset.first_month.slice(0,7))
+        ),
+
+        metric(
+            "Last month",
+            esc(D.dataset.last_month.slice(0,7))
+        )
+
+    )
+
+    + panel("Explore the historical data",`
+
+        <div class="controls">
+
+            <label for="series">Indicator</label>
+
+            <select id="series">
+
+                <option value="oil_price_kzt_per_barrel">
+                    Oil price — KZT
+                </option>
+
+                <option value="brent_usd_per_barrel">
+                    Brent — USD
+                </option>
+
+                <option value="usdkzt_kzt_per_usd">
+                    USD/KZT
+                </option>
+
+                <option value="oil_price_monthly_change_pct">
+                    Monthly change — %
+                </option>
+
+            </select>
+
+            <label for="period">Period</label>
+
+            <select id="period">
+
+                <option value="all">Full history</option>
+                <option value="train">Training</option>
+                <option value="validation">Validation</option>
+                <option value="test">Final Test</option>
+
+            </select>
+
+        </div>
+
+        <div id="marketChart"></div>
+        <p id="marketText"></p>
+
+        ${source("dataset.historical_data")}
+
+    `)
+
+    + panel("How to interpret these indicators",`
+
+        <details open>
+
+            <summary>Brent crude oil</summary>
+
+            <p>
+                An international benchmark for crude oil
+                prices, measured in US dollars per barrel.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>USD/KZT exchange rate</summary>
+
+            <p>
+                The number of tenge required to buy
+                one US dollar. A higher value indicates
+                a weaker tenge against the dollar.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>Currency-adjusted Brent</summary>
+
+            <p>
+                Brent multiplied by USD/KZT.
+                This combines international oil prices
+                and exchange rate movements.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>Monthly percentage change</summary>
+
+            <p>
+                The percentage difference from the
+                preceding month's local-currency oil price.
+            </p>
+
+        </details>
+
+    `);
+}
+
+function wireMarket() {
+
+    if(!$("series")) return;
+
+    function update() {
+
+        const field=$("series").value;
+        const period=$("period").value;
+
+        const rows=M.filter(r=>
+            period==="all" || r.split===period
+        );
+
+        chart(
+
+            "marketChart",
+
+            rows.map(r=>r.month),
+
+            [{
+                name:clean(field),
+                color:"#dda747",
+                values:rows.map(r=>r[field])
+            }],
+
+            "Historical monthly "+field
+        );
+
+        $("marketText").textContent = rows.length
+            ? rows.length+" observations · "+
+              rows[0].month.slice(0,7)+" — "+
+              rows.at(-1).month.slice(0,7)
+            : "No observations available.";
+    }
+
+    $("series").onchange=update;
+    $("period").onchange=update;
+
+    update();
+}
+
+/* ===================================================
+   PAGE 4 — FORECASTING
+   =================================================== */
+
+function forecasting() {
+
+    const best=find(
+        V.model_ranking,"model",S.point_model
+    );
+
+    const test=find(
+        T.point_metrics,"model",S.point_model
+    );
+
+    return header(
+
+        "04 / Forecasting",
+
+        "Can uncertainty be predicted?",
+
+        "A transparent comparison of forecasting methods and their economic usefulness."
+
+    )
+
+    + grid(
+
+        metric("Selected model",clean(S.point_model)),
+
+        metric("Candidate models",V.model_ranking.length),
+
+        metric("Validation MAAL",fmt(best.MAAL)),
+
+        metric("Test MAAL",fmt(test.MAAL))
+
+    )
+
+    + panel("How we evaluate forecasts",`
+
+        ${grid(
+
+            metric(
+                "Training",
+                D.dataset.training_observations,
+                "Estimate parameters"
+            ),
+
+            metric(
+                "Validation",
+                D.dataset.validation_observations,
+                "Select the model"
+            ),
+
+            metric(
+                "Final test",
+                D.dataset.test_observations,
+                "Evaluate without reselection"
+            )
+
+        )}
+
+        <p>
+            Expanding-window rolling-origin evaluation
+            forecasts each next month using earlier
+            observations in the available dataset.
+            Historical release dates and vintages remain
+            incompletely verified.
+        </p>
+
+        ${source("dataset; methodology")}
+
+    `)
+
+    + panel("Compare competing models",`
+
+        <div class="controls">
+
+            <label for="sample">Sample</label>
+
+            <select id="sample">
+                <option value="validation">Validation</option>
+                <option value="test">Final Test</option>
+            </select>
+
+            <label for="measure">Error metric</label>
+
+            <select id="measure">
+                <option value="MAAL">MAAL</option>
+                <option value="MAE">MAE</option>
+                <option value="RMSE">RMSE</option>
+            </select>
+
+        </div>
+
+        <div id="modelBars"></div>
+        <div id="modelTable"></div>
+
+        <p id="modelText"></p>
+
+        ${insight(`
+
+            <strong>Why AR(1)?</strong>
+
+            <p>
+                AR(1) achieved the lowest validation MAAL.
+                It improved this metric by
+                ${fmt(best.MAAL_improvement_pct)}%
+                relative to Naive.
+            </p>
+
+            <p>
+                On the final test, its MAAL improvement
+                was ${fmt(test.MAAL_improvement_pct)}%.
+                Naive performed better on MAE and RMSE.
+                Statistical superiority was not established.
+            </p>
+
+        `)}
+
+        ${source("validation.model_metrics; test.point_metrics")}
+
+    `)
+
+    + panel(
+
+        "Historical forecasts versus actual outcomes",
+
+        `<div id="testChart"></div>
+        ${source("test.forecasts")}`
+
+    )
+
+    + panel("What does forecast error mean?",`
+
+        <details open>
+
+            <summary>MAAL — Asymmetric Loss</summary>
+
+            <p>
+                Overprediction receives a weight of
+                ${P.overestimation_cost}, while underprediction
+                receives a weight of
+                ${P.underestimation_cost}.
+                These weights reflect assumed relative costs.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>MAE</summary>
+
+            <p>Average absolute forecast error.</p>
+
+        </details>
+
+        <details>
+
+            <summary>RMSE</summary>
+
+            <p>
+                Root mean squared error gives larger
+                errors more importance.
+            </p>
+
+        </details>
+
+        <h3 style="margin-top:25px">
+            Loss sensitivity analysis
+        </h3>
+
+        <label for="loss">Overprediction cost</label>
+
+        <select id="loss">
+
+            ${[...new Set(T.loss_sensitivity.map(
+                r=>r.overprediction_weight
+            ))].map(v=>`
+                <option value="${v}" ${v===2?"selected":""}>
+                    ${v} ×
+                </option>
+            `).join("")}
+
+        </select>
+
+        <div id="lossBars"></div>
+
+        ${source("test.loss_sensitivity")}
+
+    `)
+
+    + panel("Does a longer historical window help?",`
+
+        ${bars(
+            D.version_comparison.common_period_metrics.map(
+                r=>[clean(r.version),r.MAAL]
+            )
+        )}
+
+        <p>
+            The shorter historical window achieved lower
+            AR(1) loss on the common evaluation period.
+            This exploratory post-test comparison does
+            not justify changing the selected model
+            retrospectively.
+        </p>
+
+        ${source("version_comparison.common_period_metrics")}
+
+    `)
+
+    + panel("Measuring forecast uncertainty",`
+
+        ${table(
+
+            [
+                "Method",
+                "Validation coverage",
+                "Test coverage",
+                "Mean width",
+                "Interval score"
+            ],
+
+            T.interval_metrics.map(r=>{
+
+                const val=find(
+                    V.interval_metrics,"method",r.method
+                );
+
+                return [
+                    clean(r.method),
+                    fmt(val?.empirical_coverage_pct,1)+"%",
+                    fmt(r.empirical_coverage_pct,1)+"%",
+                    fmt(r.mean_interval_width),
+                    fmt(r.mean_interval_score)
+                ];
+            })
+        )}
+
+        <div id="intervalChart"></div>
+
+        <p>
+            The selected volatility-adjusted method
+            covered ${I.covered_observations} of
+            ${I.observations} test observations.
+            This small test sample cannot establish
+            reliable long-term calibration.
+        </p>
+
+        ${source("test.interval_metrics; test.prediction_intervals")}
+
+    `)
+
+    + panel("Archived forecast — November 2026",`
+
+        ${grid(
+
+            metric(
+                "Central forecast",
+                money(F.forecast)
+            ),
+
+            metric(
+                "Lower 80% bound",
+                money(F.lower_80)
+            ),
+
+            metric(
+                "Upper 80% bound",
+                money(F.upper_80)
+            )
+
+        )}
+
+        ${table(
+
+            ["Model","Forecast","Role"],
+
+            D.final_forecast.forecasts.map(r=>[
+                clean(r.model),
+                money(r.forecast),
+                r.role
+            ])
+
+        )}
+
+        <p>
+            This is an archived forecast, not a current
+            market prediction or verified prospective
+            experiment.
+        </p>
+
+        ${source("final_forecast.forecasts")}
+
+    `);
+}
+
+function wireForecast() {
+
+    if(!$("sample")) return;
+
+    function update() {
+
+        const key=$("measure").value;
+
+        const rows=[...(
+            $("sample").value==="validation"
+            ? V.model_metrics
+            : T.point_metrics
+        )].filter(r=>r[key]!=null)
+          .sort((a,b)=>a[key]-b[key]);
+
+        $("modelBars").innerHTML=bars(
+            rows.map(r=>[clean(r.model),r[key]])
+        );
+
+        $("modelTable").innerHTML=table(
+
+            ["Model","MAE","RMSE","MAAL","Observations"],
+
+            rows.map(r=>[
+                clean(r.model),
+                fmt(r.MAE),
+                fmt(r.RMSE),
+                fmt(r.MAAL),
+                r.observations
+            ])
+
+        );
+
+        $("modelText").textContent=rows.length
+            ? "Lowest "+key+": "+clean(rows[0].model)+
+              ". Sorting does not reselect the model."
+            : "No results.";
+    }
+
+    $("sample").onchange=update;
+    $("measure").onchange=update;
+
+    update();
+
+    function lossUpdate() {
+
+        $("lossBars").innerHTML=bars(
+
+            T.loss_sensitivity.filter(r=>
+
+                r.overprediction_weight===Number($("loss").value)
+
+            ).map(r=>[clean(r.model),r.mean_loss])
+
+        );
+    }
+
+    $("loss").onchange=lossUpdate;
+
+    lossUpdate();
+
+    const rows=T.forecasts.filter(
+        r=>r.model===S.point_model
+    );
+
+    const months=rows.map(r=>r.forecast_month);
+
+    chart("testChart",months,[
+
+        {
+            name:"Actual",
+            values:rows.map(r=>r.actual),
+            color:"#f4f1e9"
+        },
+
+        ...[
+
+            S.point_model,
+            S.primary_baseline,
+            S.seasonal_baseline
+
+        ].map((model,i)=>({
+
+            name:clean(model),
+
+            values:months.map(month=>
+
+                T.forecasts.find(r=>
+                    r.model===model &&
+                    r.forecast_month===month
+                )?.forecast ?? null
+
+            ),
+
+            color:[
+                "#dda747",
+                "#75c5b8",
+                "#ef9784"
+            ][i],
+
+            dash:i>0
+        }))
+
+    ],"Actual prices and test forecasts");
+
+    const q=T.prediction_intervals.filter(
+        r=>r.method===S.interval_method
+    );
+
+    chart(
+
+        "intervalChart",
+
+        q.map(r=>r.forecast_month),
+
+        [
+
+            ["actual","Actual","#f4f1e9",false],
+            ["forecast","Forecast","#dda747",false],
+            ["lower_80","Lower 80%","#75c5b8",true],
+            ["upper_80","Upper 80%","#75c5b8",true]
+
+        ].map(([key,name,color,dash])=>({
+
+            name,color,dash,
+            values:q.map(r=>r[key])
+
+        })),
+
+        "Prediction intervals and actual outcomes"
+
+    );
+}
+
+/* ===================================================
+   PAGE 5 — RISK MONITORING
+   =================================================== */
+
+function riskLevel(change) {
+
+    if(!Number.isFinite(change)) return "UNKNOWN";
+
+    if(change<=P.severe_event_threshold_pct)
+        return "HIGH";
+
+    if(change<=P.adverse_event_threshold_pct)
+        return "MODERATE";
+
+    return "LOW";
+}
+
+function riskAction(change) {
+
+    if(!Number.isFinite(change))
+        return "Insufficient information.";
+
+    if(change<=P.severe_event_threshold_pct)
+        return "Conduct stress testing and downside scenario analysis.";
+
+    if(change<=P.adverse_event_threshold_pct)
+        return "Increase monitoring and conduct additional analysis.";
+
+    return "Continue routine monitoring.";
+}
+
+function riskScale() {
+
+    return `
+
+        <div class="risk-scale">
+
+            <div class="low">
+
+                <strong>LOW</strong><br>
+                Decline below ${Math.abs(P.adverse_event_threshold_pct)}%
+
+            </div>
+
+            <div class="moderate">
+
+                <strong>MODERATE</strong><br>
+
+                ${Math.abs(P.adverse_event_threshold_pct)}
+                – &lt;${Math.abs(P.severe_event_threshold_pct)}%
+
+            </div>
+
+            <div class="high">
+
+                <strong>HIGH</strong><br>
+
+                Decline ≥${Math.abs(P.severe_event_threshold_pct)}%
+
+            </div>
+
+        </div>
+
+        <p class="source">
+            Research assumptions, not official government thresholds.
+        </p>
+
+    `;
+}
+
+function riskPage() {
+
+    return header(
+
+        "05 / Risk Monitoring",
+
+        "Understanding what forecasts cannot guarantee.",
+
+        "From forecast uncertainty to practical monitoring decisions."
+
+    )
+
+    + panel("The decision brief",`
+
+        <p>
+
+            Intended user: an economic or fiscal
+            risk analyst conducting a monthly review
+            of external oil price conditions.
+
+        </p>
+
+        ${riskScale()}
+
+        ${grid(
+
+            metric("Point risk",esc(F.point_risk)),
+
+            metric("Downside risk",esc(F.downside_risk)),
+
+            metric(
+                "Lower-bound change",
+                fmt(F.lower_change_pct)+"%"
+            )
+
+        )}
+
+        ${insight(`
+
+            <strong>Archived research recommendation</strong>
+
+            <p>${riskAction(F.lower_change_pct)}</p>
+
+            <p>
+                Based on the archived November forecast,
+                not a current market recommendation.
+            </p>
+
+        `)}
+
+        <details>
+
+            <summary>Usefulness Test</summary>
+
+            ${table(["Question","Answer"],[
+
+                ["Who decides?","Intended fiscal or economic risk analyst"],
+                ["Decision","Monitoring and stress-testing intensity"],
+                ["Timing","Monthly review after data publication"],
+                ["Without product","Illustrative routine monitoring"],
+                ["Overprediction cost",P.overestimation_cost+" × absolute error"],
+                ["Missed warning cost",P.missed_event_cost+" loss units"],
+                ["Trade-off","Additional analysis and false-alarm costs"]
+
+            ])}
+
+            <p>
+                A confirmed institution and dated stakeholder
+                decision remain to be documented.
+            </p>
+
+        </details>
+
+        ${source("methodology; final_forecast")}
+
+    `)
+
+    + panel("Early Warning System",`
+
+        ${grid(
+
+            metric("Selected policy",clean(S.warning_method)),
+
+            metric("Events detected",W.TP+"/"+(W.TP+W.FN)),
+
+            metric("False alarms",W.FP),
+
+            metric("Warning loss",W.total_warning_loss)
+
+        )}
+
+        <p>
+            Always Alert issues a warning every month.
+            It detects adverse events at the cost of
+            warnings during normal months.
+        </p>
+
+        <div class="controls">
+
+            <label for="warningSample">Evaluation sample</label>
+
+            <select id="warningSample">
+
+                <option value="validation">
+                    Validation
+                </option>
+
+                <option value="test" selected>
+                    Final Test
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="warningTable"></div>
+
+        ${insight(`
+
+            <strong>Warning loss</strong>
+
+            <p>
+                ${P.missed_event_cost} × Missed events
+                + ${P.false_alarm_cost} × False alarms
+            </p>
+
+        `)}
+
+        <p>
+            Alternative methods achieved lower loss on
+            the final test. The selected system was not
+            retrospectively replaced.
+        </p>
+
+        ${source("validation.warning_metrics; test.warning_metrics")}
+
+    `)
+
+    + `<section class="story">
+
+        <div class="eyebrow">
+
+            November 2026 / Reality Check
+
+        </div>
+
+        <h2>
+
+            When the forecast failed.
+
+        </h2>
+
+        ${grid(
+
+            metric("Archived forecast",money(R.forecast)),
+
+            metric("Reported actual",money(R.actual)),
+
+            metric(
+                "Actual monthly change",
+                fmt(R.actual_change_pct)+"%"
+            ),
+
+            metric("Absolute error",money(R.absolute_error))
+
+        )}
+
+        ${panel("Actual versus forecast bounds",`
+
+            ${bars([
+
+                ["Lower bound",F.lower_80],
+                ["Point forecast",F.forecast],
+                ["Upper bound",F.upper_80],
+                ["Reported actual",R.actual]
+
+            ])}
+
+        `)}
+
+        ${table(
+
+            ["Model","Forecast","Actual","Asymmetric loss"],
+
+            D.reality_check.results.map(r=>[
+
+                clean(r.model),
+                money(r.forecast),
+                money(r.actual),
+                fmt(r.asymmetric_loss)
+
+            ])
+
+        )}
+
+        <p>
+
+            The reported actual outcome fell outside the
+            selected prediction interval. The central
+            forecast failed to anticipate the magnitude
+            of the decline.
+
+        </p>
+
+        ${insight(`
+
+            <strong>Research honesty</strong>
+
+            <p>
+
+                The November Reality Check is a retrospective
+                evaluation, not a verified prospective
+                forecasting experiment.
+
+            </p>
+
+        `)}
+
+        ${source("reality_check.results; reality_check.metadata")}
+
+    </section>`;
+}
+
+function wireRisk() {
+
+    if(!$("warningSample")) return;
+
+    function update() {
+
+        const rows=$("warningSample").value==="test"
+            ? T.warning_metrics
+            : V.warning_metrics;
+
+        $("warningTable").innerHTML=table(
+
+            ["Policy","TP","TN","FP","FN","Recall","Loss"],
+
+            rows.map(r=>[
+
+                clean(r.method),
+                r.TP,r.TN,r.FP,r.FN,
+                fmt(r.recall_pct,1)+"%",
+                r.total_warning_loss
+
+            ])
+
+        );
+    }
+
+    $("warningSample").onchange=update;
+
+    update();
+}
+
+/* ===================================================
+   PAGE 6 — SCENARIO SIMULATOR
+   =================================================== */
+
+function scenarioPage() {
+
+    return header(
+
+        "06 / Scenario Simulator",
+
+        "What if the market moves?",
+
+        "Explore the combined effects of international oil prices and exchange rates."
+
+    )
+
+    + grid(
+
+        metric(
+            "Reference Brent",
+            "$"+fmt(last.brent_usd_per_barrel)
+        ),
+
+        metric(
+            "Reference USD/KZT",
+            fmt(last.usdkzt_kzt_per_usd)
+        ),
+
+        metric(
+            "Reference local price",
+            money(last.oil_price_kzt_per_barrel)
+        )
+
+    )
+
+    + panel("Create your own scenario",`
+
+        <label class="slider-label" for="oilSlider">
+
+            Brent price change
+
+            <strong id="oilValue">0%</strong>
+
+        </label>
+
+        <input id="oilSlider" type="range"
+               min="-50" max="50" value="0">
+
+        <label class="slider-label" for="fxSlider">
+
+            USD/KZT change
+
+            <strong id="fxValue">0%</strong>
+
+        </label>
+
+        <input id="fxSlider" type="range"
+               min="-30" max="30" value="0">
+
+        ${grid(
+
+            metric(
+                "Scenario price",
+                '<span id="scenarioPrice"></span>'
+            ),
+
+            metric(
+                "Change",
+                '<span id="scenarioChange"></span>'
+            ),
+
+            metric(
+                "Risk classification",
+                '<span id="scenarioRisk"></span>'
+            )
+
+        )}
+
+        <div class="insight" id="scenarioAction"></div>
+
+        <div class="controls">
+
+            <button class="secondary-button"
+                    onclick="preset(-20,0)">
+
+                Oil shock
+
+            </button>
+
+            <button class="secondary-button"
+                    onclick="preset(0,15)">
+
+                Weaker tenge
+
+            </button>
+
+            <button class="secondary-button"
+                    onclick="preset(-20,15)">
+
+                Currency offset
+
+            </button>
+
+            <button class="secondary-button"
+                    onclick="preset(-20,-10)">
+
+                Combined downside
+
+            </button>
+
+            <button class="secondary-button"
+                    onclick="preset(0,0)">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <p class="source">
+
+            Reference month: ${esc(last.month)}
+
+        </p>
+
+    `)
+
+    + panel("Understanding the mechanism",`
+
+        <p>
+
+            Scenario price = Reference Brent ×
+            (1 + oil price change) × Reference USD/KZT ×
+            (1 + exchange rate change).
+
+        </p>
+
+        <p>
+
+            The percentage changes combine
+            multiplicatively, not through simple addition.
+
+        </p>
+
+        ${riskScale()}
+
+        <p>
+
+            This is a deterministic scenario calculation,
+            not a new statistical forecast or an estimate
+            of government oil revenue.
+
+        </p>
+
+        ${source("dataset.historical_data; methodology")}
+
+    `);
+}
+
+function updateScenario() {
+
+    const oil=Number($("oilSlider").value);
+    const fx=Number($("fxSlider").value);
+
+    const price=
+
+        last.brent_usd_per_barrel*(1+oil/100) *
+        last.usdkzt_kzt_per_usd*(1+fx/100);
+
+    const change=100*(
+        price/last.oil_price_kzt_per_barrel-1
+    );
+
+    const level=riskLevel(change);
+
+    $("oilValue").textContent=oil+"%";
+    $("fxValue").textContent=fx+"%";
+
+    $("scenarioPrice").textContent=money(price);
+
+    $("scenarioChange").textContent=fmt(change)+"%";
+
+    $("scenarioRisk").textContent=level;
+
+    $("scenarioRisk").className=
+        "risk-"+level.toLowerCase();
+
+    $("scenarioAction").textContent=riskAction(change);
+}
+
+function preset(oil,fx) {
+
+    $("oilSlider").value=oil;
+    $("fxSlider").value=fx;
+
+    updateScenario();
+}
+
+function wireScenario() {
+
+    if(!$("oilSlider")) return;
+
+    $("oilSlider").oninput=updateScenario;
+    $("fxSlider").oninput=updateScenario;
+
+    updateScenario();
+}
+
+/* ===================================================
+   PAGE 7 — CONCLUSIONS & DATA
+   =================================================== */
+
+function methods() {
+
+    return header(
+
+        "07 / Conclusions & Data",
+
+        "The evidence behind the story.",
+
+        "Research findings, scientific transparency, data sources and methodological limitations."
+
+    )
+
+    + `<section class="story">
+
+        <div class="eyebrow">
+            What we learned
+        </div>
+
+        <h2>
+            Forecasting helps us understand risk.
+            It does not eliminate uncertainty.
+        </h2>
+
+        <p>
+
+            Our research demonstrates the importance
+            of considering oil prices and exchange
+            rates together.
+
+        </p>
+
+        <p>
+
+            AR(1) was selected using an asymmetric
+            loss criterion, but statistical superiority
+            over the naive benchmark was not established.
+
+        </p>
+
+        <p>
+
+            Volatility-adjusted intervals improved
+            observed test coverage, while the November
+            evaluation demonstrated the vulnerability
+            of forecasts to large market shocks.
+
+        </p>
+
+        <p>
+
+            The appropriate response is transparent
+            forecasting, continuous monitoring and
+            careful consideration of downside scenarios.
+
+        </p>
+
+    </section>`
+
+    + panel("Model Card V2",`
+
+        ${table(["Specification","Value"],[
+
+            ["Target",D.target.name],
+            ["Unit",D.target.unit],
+            ["Frequency",D.target.frequency],
+            ["Horizon",D.target.forecast_horizon_months+" month"],
+            ["Selected model",clean(S.point_model)],
+            ["Primary benchmark",clean(S.primary_baseline)],
+            ["Secondary benchmark",clean(S.seasonal_baseline)],
+            ["Interval",clean(S.interval_method)],
+            ["Warning policy",clean(S.warning_method)],
+            ["Validation",P.validation_method],
+            ["Primary metric",P.primary_metric],
+            ["Evaluation",P.evaluation_type]
+
+        ])}
+
+        ${source("target; methodology; selected_system")}
+
+    `)
+
+    + panel("Econometric diagnostics",`
+
+        <details open>
+
+            <summary>ADF and KPSS stationarity tests</summary>
+
+            ${table(
+
+                [
+                    "Variable","Transformation",
+                    "ADF p-value","KPSS p-value","Conclusion"
+                ],
+
+                D.diagnostics.stationarity.map(r=>[
+
+                    clean(r.variable),
+                    clean(r.transformation),
+                    fmt(r.ADF_p_value,5),
+                    fmt(r.KPSS_p_value,5),
+                    r.conclusion
+
+                ])
+
+            )}
+
+            <p>
+
+                ADF tests the unit-root null hypothesis.
+                KPSS tests the stationarity null hypothesis.
+                Some KPSS p-values represent lookup-table bounds.
+
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>AR(1) coefficient estimates</summary>
+
+            ${table(
+
+                ["Sample","Parameter","Coefficient","SE","p-value"],
+
+                D.diagnostics.ar1_coefficients.map(r=>[
+
+                    r.sample,
+                    r.parameter,
+                    fmt(r.coefficient,4),
+                    fmt(r.standard_error,4),
+                    r.p_value==null
+                        ? "—"
+                        : Number(r.p_value).toPrecision(4)
+
+                ])
+
+            )}
+
+            <p>
+
+                AR(1) predicts the next observation using
+                an intercept and the preceding observation.
+                Forecast selection does not establish causality.
+
+            </p>
+
+        </details>
+
+        ${[
+
+            "ar1_residual_diagnostics",
+            "forecast_accuracy_significance",
+            "prediction_interval_reliability"
+
+        ].map(key=>{
+
+            const rows=D.diagnostics[key]||[];
+            const keys=Object.keys(rows[0]||{});
+
+            return `
+
+                <details>
+
+                    <summary>${esc(clean(key))}</summary>
+
+                    ${table(
+
+                        keys,
+
+                        rows.map(r=>keys.map(k=>
+
+                            typeof r[k]==="number"
+                            ? Number(r[k].toPrecision(5))
+                            : r[k]
+
+                        ))
+
+                    )}
+
+                </details>
+
+            `;
+
+        }).join("")}
+
+        ${source("diagnostics")}
+
+    `)
+
+    + panel("Methods & Limits",`
+
+        ${D.limitations.map(item=>`
+
+            <p>— ${esc(item)}</p>
+
+        `).join("")}
+
+    `)
+
+    + panel("Data sources",`
+
+        <h3>FRED / EIA</h3>
+
+        <p>Monthly international Brent crude oil prices.</p>
+
+        <a href="https://fred.stlouisfed.org/series/MCOILBRENTEU"
+           target="_blank" rel="noopener">
+
+            Visit source →
+
+        </a>
+
+        <h3 style="margin-top:25px">
+
+            National Bank of Kazakhstan
+
+        </h3>
+
+        <p>Official USD/KZT exchange rate observations.</p>
+
+        <a href="https://nationalbank.kz/"
+           target="_blank" rel="noopener">
+
+            Visit source →
+
+        </a>
+
+        <h3 style="margin-top:25px">KazMunayGas</h3>
+
+        <p>
+
+            Historical context for the development of
+            Kazakhstan's petroleum industry.
+
+        </p>
+
+        <a href="https://www.kmg.kz/en/company/history/"
+           target="_blank" rel="noopener">
+
+            Visit source →
+
+        </a>
+
+        <p class="source">
+
+            KazMunayGas provides historical context,
+            not a third quantitative input to the V2 model.
+
+        </p>
+
+    `)
+
+    + panel("Evidence and provenance",`
+
+        <p>
+
+            Artifact generation timestamp:
+            ${esc(D.generated_at_utc)}
+
+        </p>
+
+        <details>
+
+            <summary>Original source files and SHA-256 hashes</summary>
+
+            ${table(
+
+                ["Source file","SHA-256"],
+
+                Object.entries(D.source_files_sha256||{})
+
+            )}
+
+        </details>
+
+        <div class="controls">
+
+            <button class="secondary-button" id="downloadCSV">
+
+                Download monthly CSV
+
+            </button>
+
+            <a href="model/artifact.json" download>
+
+                Download original V2 JSON
+
+            </a>
+
+        </div>
+
+        <p class="source">
+
+            Source hashes support provenance.
+            A complete claim-level evidence ledger
+            remains to be documented.
+
+        </p>
+
+    `)
+
+    + panel("Run It Yourself",`
+
+        <p>
+
+            This website reads the original model artifact.
+            Statistical estimation takes place outside
+            the browser.
+
+        </p>
+
+        <pre>python3 -m http.server 8000</pre>
+
+        <p>
+
+            Open localhost:8000 in your browser.
+
+        </p>
+
+        <p>
+
+            Re-estimation requires the original research
+            pipeline. Automatic retraining is not included
+            in this standalone website.
+
+        </p>
+
+        <a href="https://github.com/asylhanasem0906-lang/kz-oil-revenue-dependence"
+           target="_blank" rel="noopener">
+
+            Original research repository →
+
+        </a>
+
+    `)
+
+    + panel("About the project",`
+
+        <div class="eyebrow">
+
+            Behind KAZOIL
+
+        </div>
+
+        <h2>
+
+            Kazakh-British Technical University
+
+        </h2>
+
+        <p>Business School</p>
+
+        <p>Data Analysis and Economic Forecasting</p>
+
+        <p>Academic Research Project · 2026</p>
+
+        <p>
+
+            Making economic research understandable
+            through data, evidence and storytelling.
+
+        </p>
+
+    `);
+}
+
+/* CSV DOWNLOAD */
+
+function wireDownload() {
+
+    if(!$("downloadCSV")) return;
+
+    $("downloadCSV").onclick=()=>{
+
+        const keys=Object.keys(M[0]);
+
+        const cell=v=>
+
+            '"'+String(v??"").replaceAll('"','""')+'"';
+
+        const csv=[
+
+            keys.map(cell).join(","),
+
+            ...M.map(r=>
+                keys.map(k=>cell(r[k])).join(",")
+            )
+
+        ].join("\n");
+
+        const url=URL.createObjectURL(
+
+            new Blob([csv],{
+                type:"text/csv;charset=utf-8"
+            })
+
+        );
+
+        const a=document.createElement("a");
+
+        a.href=url;
+        a.download="kazakhstan_oil_monthly_v2.csv";
+
+        a.click();
+
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+}
+
+/* PAGE NAVIGATION */
+
+function go(page) {
+
+    if(location.hash==="#"+page) {
+
+        render();
+
+    } else {
+
+        location.hash=page;
+    }
+}
+
+function render() {
+
+    let index=pages.findIndex(
+        p=>p[0]===location.hash.slice(1)
+    );
+
+    if(index<0) index=0;
+
+    const page=pages[index][0];
+
+    $("navigation").innerHTML=pages.map(
+        ([id,label],i)=>`
+
+        <button
+
+            class="${i===index?"active":""}"
+
+            ${i===index?'aria-current="page"':""}
+
+            onclick="go('${id}')">
+
+            ${String(i+1).padStart(2,"0")}. ${label}
+
+        </button>
+
+    `).join("");
+
+    $("progressFill").style.width=
+
+        (index+1)/pages.length*100+"%";
+
+    $("chapterCount").textContent=
+
+        "Chapter "+(index+1)+" of "+pages.length;
+
+    const content={
+
+        overview,
+        dependence,
+        market,
+        forecast:forecasting,
+        risk:riskPage,
+        scenario:scenarioPage,
+        methods
+
+    };
+
+    $("app").innerHTML=`
+
+        <div class="page">
+
+            ${content[page]()}
+
+            <div class="page-navigation">
+
+                ${index>0
+                    ? `<button class="secondary-button"
+                         onclick="go('${pages[index-1][0]}')">
+
+                         ← Previous
+
+                       </button>`
+                    : "<span></span>"
+                }
+
+                ${index<pages.length-1
+                    ? `<button class="secondary-button"
+                         onclick="go('${pages[index+1][0]}')">
+
+                         ${pages[index+1][1]} →
+
+                       </button>`
+                    : `<button class="secondary-button"
+                         onclick="go('overview')">
+
+                         Back to Overview ↑
+
+                       </button>`
+                }
+
+            </div>
+
+            <div class="footer">
+
+                KAZOIL · KBTU Business School · Research V2
+
+            </div>
+
+        </div>
+
+    `;
+
+    if($("annualChart")) {
+
+        const years=[...new Set(
+            M.map(r=>r.month.slice(0,4))
+        )];
+
+        const averages=years.map(year=>{
+
+            const rows=M.filter(
+                r=>r.month.startsWith(year)
+            );
+
+            return rows.reduce(
+                (sum,r)=>sum+r.oil_price_kzt_per_barrel,0
+            )/rows.length;
+
+        });
+
+        chart(
+
+            "annualChart",
+
+            years,
+
+            [{
+
+                name:"Average KZT/barrel",
+                values:averages,
+                color:"#dda747"
+
+            }],
+
+            "Annual averages of available monthly oil prices"
+
+        );
+    }
+
+    wireMarket();
+    wireForecast();
+    wireRisk();
+    wireScenario();
+    wireDownload();
+
+    window.scrollTo({
+        top:0,
+        behavior:"instant"
+    });
+}
+
+/* START WEBSITE */
+
+async function start() {
+
+    try {
+
+        const response=await fetch(
+
+            "model/artifact.json",
+
+            {cache:"no-store"}
+
+        );
+
+        if(!response.ok) {
+
+            throw new Error(
+                "Cannot load model/artifact.json"
+            );
+        }
+
+        D=await response.json();
+
+        if(D.schema_version!=="2.0") {
+
+            throw new Error(
+                "Original V2 artifact required"
+            );
+        }
+
+        M=D.dataset.historical_data;
+        V=D.validation;
+        T=D.test;
+        S=D.selected_system;
+        P=D.methodology;
+
+        F=find(
+
+            D.final_forecast.forecasts,
+
+            "model",
+
+            S.point_model
+
+        );
+
+        R=find(
+
+            D.reality_check.results,
+
+            "model",
+
+            S.point_model
+
+        );
+
+        I=find(
+
+            T.interval_metrics,
+
+            "method",
+
+            S.interval_method
+
+        );
+
+        W=find(
+
+            T.warning_metrics,
+
+            "method",
+
+            S.warning_method
+
+        );
+
+        last=M.at(-1);
+
+        window.addEventListener("hashchange",render);
+
+        render();
+
+    } catch(error) {
+
+        $("app").innerHTML=panel(
+
+            "Unable to load research",
+
+            `<p>${esc(error.message)}</p>
+
+            <p>
+                Check model/artifact.json and open
+                the website using localhost.
+            </p>`
+
+        );
+    }
+}
+
+/* ===================================================
+   KAZOIL — VISUAL ANALYTICS & STORYTELLING
+   Overview remains unchanged.
+   =================================================== */
+
+/* ADDITIONAL DESIGN */
+
+const analyticsStyle = document.createElement("style");
+
+analyticsStyle.textContent = `
+
+    .chapter-intro {
+        max-width:850px;
+        font-size:17px;
+        color:var(--muted);
+        margin:20px 0 35px;
+    }
+
+    .feature-result {
+        display:grid;
+        grid-template-columns:1fr 1.4fr;
+        align-items:center;
+        gap:35px;
+        padding:35px 0;
+        margin:20px 0;
+        border-top:1px solid var(--border);
+        border-bottom:1px solid var(--border);
+    }
+
+    .feature-number {
+        font-size:clamp(45px,7vw,90px);
+        line-height:1.1;
+        font-weight:800;
+        letter-spacing:-3px;
+        color:var(--gold);
+    }
+
+    .feature-label {
+        color:var(--muted);
+        font-size:13px;
+        margin-top:12px;
+    }
+
+    .feature-result h3 {
+        font-size:24px;
+        margin:0 0 10px;
+    }
+
+    .takeaway {
+        border-left:2px solid var(--gold);
+        padding:12px 18px;
+        background:#dda74709;
+        margin:20px 0;
+    }
+
+    .takeaway p {
+        margin:5px 0 0;
+        font-size:14px;
+        line-height:1.7;
+    }
+
+    .next-story {
+        padding:30px;
+        background:linear-gradient(
+            120deg,#29251a,#171a17
+        );
+        border:1px solid #665231;
+        border-radius:12px;
+        margin-top:35px;
+    }
+
+    .next-story h3 {
+        font-size:24px;
+        margin:12px 0;
+    }
+
+    .mechanism-flow {
+        display:grid;
+        grid-template-columns:1fr auto 1fr auto 1fr;
+        gap:15px;
+        align-items:center;
+        margin:30px 0;
+    }
+
+    .mechanism-item {
+        padding:20px 12px;
+        border:1px solid var(--border);
+        background:var(--panel);
+        border-radius:10px;
+        text-align:center;
+    }
+
+    .mechanism-item strong {
+        display:block;
+        color:var(--gold);
+        font-size:25px;
+    }
+
+    .mechanism-arrow {
+        color:var(--gold);
+        font-size:24px;
+    }
+
+    .technical-block {
+        background:var(--panel);
+        border:1px solid var(--border);
+        border-radius:10px;
+        padding:18px 22px;
+        margin:12px 0;
+    }
+
+    .technical-block summary {
+        color:var(--text);
+        cursor:pointer;
+    }
+
+    .diagnostic-line {
+        display:grid;
+        grid-template-columns:1.2fr 1fr;
+        gap:20px;
+        padding:19px 0;
+        border-bottom:1px solid var(--border);
+    }
+
+    .diagnostic-line strong {
+        font-size:15px;
+    }
+
+    .diagnostic-line p {
+        font-size:13px;
+        margin:4px 0;
+    }
+
+    .diagnostic-result {
+        text-align:right;
+        color:var(--gold);
+        font-size:14px;
+    }
+
+    .coverage-row {
+        display:grid;
+        grid-template-columns:160px 1fr 55px;
+        align-items:center;
+        gap:15px;
+        margin:22px 0;
+    }
+
+    .coverage-dots {
+        display:flex;
+        gap:6px;
+    }
+
+    .coverage-dot {
+        flex:1;
+        height:28px;
+        border-radius:4px;
+        border:1px solid #42463e;
+        background:#282c26;
+    }
+
+    .coverage-dot.covered {
+        background:var(--gold);
+        border-color:var(--gold);
+    }
+
+    .confusion-grid {
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+        margin:25px 0;
+    }
+
+    .confusion-cell {
+        padding:25px 15px;
+        border-radius:8px;
+        background:#dda7470c;
+        border:1px solid #665231;
+    }
+
+    .confusion-cell strong {
+        display:block;
+        font-size:42px;
+        line-height:1.2;
+        color:var(--gold);
+    }
+
+    .confusion-cell p {
+        margin:5px 0 0;
+        font-size:12px;
+    }
+
+    .confusion-cell.error {
+        background:#ef97840b;
+        border-color:#704c43;
+    }
+
+    .confusion-cell.error strong {
+        color:var(--red);
+    }
+
+    .scenario-track {
+        height:22px;
+        background:#30342e;
+        border-radius:6px;
+        overflow:hidden;
+    }
+
+    .scenario-fill {
+        height:100%;
+        border-radius:6px;
+        background:var(--gold);
+        transition:width .25s ease;
+    }
+
+    .scenario-row {
+        margin:20px 0;
+    }
+
+    .scenario-row-label {
+        display:flex;
+        justify-content:space-between;
+        gap:12px;
+        margin-bottom:8px;
+        font-size:13px;
+    }
+
+    @media(max-width:650px) {
+
+        .feature-result {
+            grid-template-columns:1fr;
+            gap:20px;
+            padding:25px 0;
+        }
+
+        .mechanism-flow {
+            grid-template-columns:1fr;
+        }
+
+        .mechanism-arrow {
+            text-align:center;
+        }
+
+        .coverage-row {
+            grid-template-columns:95px 1fr 40px;
+            font-size:11px;
+            gap:7px;
+        }
+
+        .coverage-dots {
+            gap:3px;
+        }
+
+        .coverage-dot {
+            height:22px;
+        }
+
+        .diagnostic-line {
+            gap:10px;
+        }
+    }
+
+`;
+
+document.head.appendChild(analyticsStyle);
+
+
+/* SHARED COMPONENTS */
+
+function takeaway(text, label="Key takeaway") {
+
+    return `
+        <div class="takeaway">
+
+            <div class="eyebrow">${label}</div>
+
+            <p>${text}</p>
+
+        </div>
+    `;
+}
+
+function feature(value,label,title,text) {
+
+    return `
+        <div class="feature-result">
+
+            <div>
+                <div class="feature-number">${value}</div>
+                <div class="feature-label">${label}</div>
+            </div>
+
+            <div>
+                <h3>${title}</h3>
+                <p>${text}</p>
+            </div>
+
+        </div>
+    `;
+}
+
+function technical(title,body) {
+
+    return `
+        <details class="technical-block">
+
+            <summary>${title}</summary>
+
+            <div style="margin-top:20px">
+                ${body}
+            </div>
+
+        </details>
+    `;
+}
+
+function nextStory(page,title,text) {
+
+    return `
+        <div class="next-story">
+
+            <div class="eyebrow">The story continues</div>
+
+            <h3>${title}</h3>
+
+            <p>${text}</p>
+
+            <button class="primary-button"
+                    onclick="go('${page}')">
+
+                Continue exploring →
+
+            </button>
+
+        </div>
+    `;
+}
+
+function niceP(value) {
+
+    if(value == null ||
+       !Number.isFinite(Number(value))) {
+        return "N/A";
+    }
+
+    const p = Number(value);
+
+    if(p === 0) return "0 (reported)";
+
+    return p < 0.0001
+        ? p.toExponential(2)
+        : p.toFixed(4);
+}
+
+function rawTable(rows) {
+
+    if(!rows || !rows.length) {
+        return "<p>No results available.</p>";
+    }
+
+    const keys = Object.keys(rows[0]);
+
+    return table(
+
+        keys.map(clean),
+
+        rows.map(r => keys.map(k => {
+
+            if(r[k] == null) return "—";
+
+            if(typeof r[k] === "number") {
+
+                if(/p_value|_p$|pvalue/i.test(k)) {
+                    return niceP(r[k]);
+                }
+
+                return Number(r[k].toPrecision(7));
+            }
+
+            return r[k];
+
+        }))
+
+    );
+}
+
+function downloadData(rows,filename) {
+
+    if(!rows.length) return;
+
+    const keys = Object.keys(rows[0]);
+
+    const cell = v =>
+        '"' + String(v ?? "")
+        .replaceAll('"','""') + '"';
+
+    const csv = [
+
+        keys.map(cell).join(","),
+
+        ...rows.map(r =>
+            keys.map(k=>cell(r[k])).join(",")
+        )
+
+    ].join("\n");
+
+    const url = URL.createObjectURL(
+
+        new Blob([csv],{
+            type:"text/csv;charset=utf-8"
+        })
+
+    );
+
+    const a = document.createElement("a");
+
+    a.href=url;
+    a.download=filename;
+    a.click();
+
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+
+/* ===================================================
+   ANNUAL FISCAL DATA
+   Archived previous website artifact
+   Monetary values: thousand KZT
+   =================================================== */
+
+const annualFiscal = [
+
+    [2007,1037094009,2887873930,258045336.3],
+    [2008,1700475542,4034410476,1072421333],
+    [2009,1371362802,3505344694,1104600000],
+    [2010,2256345640,4299132215,1200000000],
+    [2011,3360214852,5370826001,1200000000],
+    [2012,3411930969,5813003450,1380000000],
+    [2013,3396515722,6382352924,1405500000],
+    [2014,3467394959,7321276657,1955000000],
+    [2015,1613152949,7634804910,2456416963],
+    [2016,1130056792,9308485187,2855574097],
+    [2017,2001135951,11567691455,4414317413],
+    [2018,3200814177,10808572891,2600000000],
+    [2019,2837206845,12758479181,3070000000],
+    [2020,1400987515,14521190823,4770000000],
+    [2021,2605146854,15847431146,4499953162],
+    [2022,6398366444,20248100503,4580000000],
+    [2023,4557417578,24917246140,4000000000],
+    [2024,3808971479,27132164968,5600000000],
+    [2025,3725236090,29871047820,5250000000]
+
+].map(([year,oil,income,transfers])=>({
+
+    year,
+
+    oil_tax_nf_thousand_kzt:oil,
+
+    state_income_thousand_kzt:income,
+
+    state_transfers_thousand_kzt:transfers,
+
+    Y_share_pct:
+
+        100*oil/(income-transfers+oil),
+
+    Y_ratio_pct:
+
+        100*oil/income
+
+}));
+
+
+/* ===================================================
+   PAGE 2 — ECONOMIC DEPENDENCE
+   =================================================== */
+
+dependence = function() {
+
+    const latest = annualFiscal.at(-1);
+
+    const peak = annualFiscal.reduce(
+
+        (a,b)=>a.Y_share_pct>b.Y_share_pct?a:b
+
+    );
+
+    return header(
+
+        "02 / Economic Dependence",
+
+        "How dependent is Kazakhstan on oil?",
+
+        "The story of oil becomes an economic question when petroleum revenues enter public finances."
+
+    )
+
+    + feature(
+
+        fmt(latest.Y_share_pct,1)+"%",
+
+        "2025 · Archived fiscal dependence indicator",
+
+        "Oil remains economically important.",
+
+        "Our annual indicator compares National Fund oil taxes with adjusted public revenue resources."
+
+    )
+
+    + panel("How fiscal dependence changed over time",`
+
+        <div id="fiscalChart"></div>
+
+        ${takeaway(`
+
+            The indicator reached a historical peak of
+            ${fmt(peak.Y_share_pct,1)}% in ${peak.year},
+            compared with ${fmt(latest.Y_share_pct,1)}%
+            in ${latest.year}.
+
+            A lower share does not necessarily mean
+            that the economy is fully diversified.
+
+        `)}
+
+        <p class="source">
+
+            Source: archived annual dataset,
+            2007–2025, previous website artifact.
+            Original workbook verification remains pending.
+
+        </p>
+
+    `)
+
+    + grid(
+
+        metric(
+
+            "Historical peak",
+
+            fmt(peak.Y_share_pct,1)+"%",
+
+            String(peak.year)
+
+        ),
+
+        metric(
+
+            "Latest annual observation",
+
+            fmt(latest.Y_share_pct,1)+"%",
+
+            String(latest.year)
+
+        ),
+
+        metric(
+
+            "National Fund oil taxes",
+
+            "₸"+fmt(
+                latest.oil_tax_nf_thousand_kzt/1e9,
+                2
+            )+"T",
+
+            "2025 · trillion KZT"
+
+        )
+
+    )
+
+    + technical("How is the indicator calculated?",`
+
+        <p>
+
+            Oil dependence indicator = National Fund oil taxes
+            divided by (state income − state transfers +
+            National Fund oil taxes), multiplied by 100.
+
+        </p>
+
+        <p>
+
+            This is the original project's constructed
+            fiscal indicator, not an official published
+            share of total national wealth or GDP.
+
+        </p>
+
+        ${table(
+
+            ["Year","Oil taxes, KZT bn",
+             "State income, KZT bn","Indicator"],
+
+            annualFiscal.map(r=>[
+
+                r.year,
+
+                fmt(r.oil_tax_nf_thousand_kzt/1e6),
+
+                fmt(r.state_income_thousand_kzt/1e6),
+
+                fmt(r.Y_share_pct)+"%"
+
+            ])
+
+        )}
+
+        <button class="secondary-button"
+            onclick="downloadData(
+                annualFiscal,
+                'annual_fiscal_2007_2025.csv'
+            )">
+
+            Download annual data
+
+        </button>
+
+    `)
+
+    + nextStory(
+
+        "market",
+
+        "What makes oil exposure change?",
+
+        "Fiscal dependence provides the context. Global oil prices and exchange rates provide the monthly market signals."
+
+    );
+};
+
+
+/* ===================================================
+   PAGE 3 — MARKET DYNAMICS
+   =================================================== */
+
+market = function() {
+
+    return header(
+
+        "03 / Market Dynamics",
+
+        "Two forces. One economic exposure.",
+
+        "The international oil price and the exchange rate jointly determine Brent's value in tenge."
+
+    )
+
+    + `<div class="mechanism-flow">
+
+        <div class="mechanism-item">
+
+            <small>Brent</small>
+
+            <strong>
+
+                $${fmt(last.brent_usd_per_barrel)}
+
+            </strong>
+
+            <small>USD per barrel</small>
+
+        </div>
+
+        <div class="mechanism-arrow">×</div>
+
+        <div class="mechanism-item">
+
+            <small>USD/KZT</small>
+
+            <strong>
+
+                ${fmt(last.usdkzt_kzt_per_usd)}
+
+            </strong>
+
+            <small>KZT per USD</small>
+
+        </div>
+
+        <div class="mechanism-arrow">=</div>
+
+        <div class="mechanism-item">
+
+            <small>Local oil price</small>
+
+            <strong>
+
+                ${money(last.oil_price_kzt_per_barrel)}
+
+            </strong>
+
+            <small>KZT per barrel</small>
+
+        </div>
+
+    </div>
+
+    <p class="source">
+
+        Reference: ${esc(last.month)}.
+        Product of monthly averages.
+
+    </p>`
+
+    + panel("Explore a decade of market movements",`
+
+        <div class="controls">
+
+            <label for="visualSeries">Indicator</label>
+
+            <select id="visualSeries">
+
+                <option value="oil_price_kzt_per_barrel">
+                    Oil price — KZT
+                </option>
+
+                <option value="brent_usd_per_barrel">
+                    Brent — USD
+                </option>
+
+                <option value="usdkzt_kzt_per_usd">
+                    USD/KZT
+                </option>
+
+                <option value="oil_price_monthly_change_pct">
+                    Monthly change — %
+                </option>
+
+            </select>
+
+            <label for="visualPeriod">Period</label>
+
+            <select id="visualPeriod">
+
+                <option value="all">Full history</option>
+
+                <option value="train">Training</option>
+
+                <option value="validation">Validation</option>
+
+                <option value="test">Final Test</option>
+
+            </select>
+
+        </div>
+
+        <div id="visualMarketChart"></div>
+
+        <div id="visualMarketSummary"></div>
+
+        ${source("dataset.historical_data")}
+
+    `)
+
+    + takeaway(
+
+        "A weaker tenge can partially offset falling Brent prices in nominal local-currency terms. This proxy is not actual government revenue."
+
+    )
+
+    + nextStory(
+
+        "forecast",
+
+        "Can we predict the next movement?",
+
+        "We compare sixteen forecasting methods to find out whether statistical models add value."
+
+    );
+};
+
+function wireVisualMarket() {
+
+    if(!$("visualSeries")) return;
+
+    function update() {
+
+        const field=$("visualSeries").value;
+
+        const period=$("visualPeriod").value;
+
+        const rows=M.filter(r=>
+
+            (period==="all"||r.split===period) &&
+
+            Number.isFinite(r[field])
+
+        );
+
+        const labels={
+
+            oil_price_kzt_per_barrel:"KZT per barrel",
+
+            brent_usd_per_barrel:"USD per barrel",
+
+            usdkzt_kzt_per_usd:"KZT per USD",
+
+            oil_price_monthly_change_pct:"Monthly change (%)"
+
+        };
+
+        chart(
+
+            "visualMarketChart",
+
+            rows.map(r=>r.month),
+
+            [{
+
+                name:labels[field],
+
+                values:rows.map(r=>r[field]),
+
+                color:"#dda747"
+
+            }],
+
+            labels[field]+" over time"
+
+        );
+
+        if(!rows.length) {
+
+            $("visualMarketSummary").textContent=
+                "No observations available.";
+
+            return;
+        }
+
+        const low=rows.reduce(
+            (a,b)=>a[field]<b[field]?a:b
+        );
+
+        const high=rows.reduce(
+            (a,b)=>a[field]>b[field]?a:b
+        );
+
+        $("visualMarketSummary").innerHTML=grid(
+
+            metric(
+
+                "Minimum",
+
+                fmt(low[field]),
+
+                low.month.slice(0,7)
+
+            ),
+
+            metric(
+
+                "Maximum",
+
+                fmt(high[field]),
+
+                high.month.slice(0,7)
+
+            ),
+
+            metric(
+
+                "Observations",
+
+                rows.length,
+
+                labels[field]
+
+            )
+
+        );
+    }
+
+    $("visualSeries").onchange=update;
+
+    $("visualPeriod").onchange=update;
+
+    update();
+}
+
+
+/* ===================================================
+   PAGE 4 — FORECASTING
+   =================================================== */
+
+function coverageVisual(row) {
+
+    return `
+        <div class="coverage-row">
+
+            <span>${esc(clean(row.method))}</span>
+
+            <div class="coverage-dots"
+
+                 role="img"
+
+                 aria-label="${row.covered_observations}
+                 of ${row.observations} covered">
+
+                ${Array.from(
+                    {length:row.observations},
+                    (_,i)=>`
+
+                    <div class="coverage-dot
+                        ${i<row.covered_observations
+                        ?"covered":""}">
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+            <strong>
+
+                ${fmt(row.empirical_coverage_pct,0)}%
+
+            </strong>
+
+        </div>
+    `;
+}
+
+forecasting = function() {
+
+    const val=find(
+        V.model_metrics,"model",S.point_model
+    );
+
+    const test=find(
+        T.point_metrics,"model",S.point_model
+    );
+
+    const dm=D.diagnostics
+        .forecast_accuracy_significance.find(r=>
+
+            r.benchmark===S.primary_baseline &&
+            r.loss==="MAAL"
+
+        );
+
+    const totalForecasts=V.model_metrics.reduce(
+
+        (sum,r)=>sum+r.observations,0
+
+    );
+
+    const windowResult=find(
+
+        D.version_comparison.history_expansion_effect,
+
+        "metric","MAAL"
+
+    );
+
+    return header(
+
+        "04 / Forecasting",
+
+        "Can we predict next month's oil price?",
+
+        "We tested sixteen forecasting methods to determine whether a statistical model can improve on simple predictions."
+
+    )
+
+    + feature(
+
+        clean(S.point_model),
+
+        "Selected forecasting model",
+
+        "A simple model with a modest advantage.",
+
+        "AR(1) uses the previous month's observed price and estimated parameters to predict the next month."
+
+    )
+
+    + grid(
+
+        metric(
+
+            "Validation improvement",
+
+            fmt(val.MAAL_improvement_pct)+"%",
+
+            "MAAL versus Naive"
+
+        ),
+
+        metric(
+
+            "Test improvement",
+
+            fmt(test.MAAL_improvement_pct)+"%",
+
+            "MAAL versus Naive"
+
+        ),
+
+        metric(
+
+            "Validation forecasts",
+
+            totalForecasts,
+
+            V.model_metrics.length+" candidate models"
+
+        )
+
+    )
+
+    + panel("Which model performs better?",`
+
+        <div class="controls">
+
+            <label for="visualSample">Sample</label>
+
+            <select id="visualSample">
+
+                <option value="test">Final Test</option>
+
+                <option value="validation">Validation</option>
+
+            </select>
+
+            <label for="visualMetric">Metric</label>
+
+            <select id="visualMetric">
+
+                <option value="MAAL">MAAL</option>
+
+                <option value="MAE">MAE</option>
+
+                <option value="RMSE">RMSE</option>
+
+            </select>
+
+        </div>
+
+        <div id="visualMetricMeaning"></div>
+
+        <div id="visualModelBars"></div>
+
+        <div id="visualModelResult"></div>
+
+        ${technical(
+
+            "View complete model comparison",
+
+            '<div id="visualModelTable"></div>'
+
+        )}
+
+        ${source("validation.model_metrics; test.point_metrics")}
+
+    `)
+
+    + takeaway(
+
+        "AR(1) was selected using asymmetric loss. Naive performs better on final-test MAE and RMSE. The difference in MAAL against Naive is not statistically significant."
+
+    )
+
+    + panel("Did the forecasts follow the market?",`
+
+        <div id="visualTestChart"></div>
+
+        ${takeaway(
+
+            "The models follow broad price movements, but sharp monthly changes create substantial forecast errors."
+
+        )}
+
+        ${source("test.forecasts")}
+
+    `)
+
+    + panel("How much uncertainty should we expect?",`
+
+        <div id="visualIntervalChart"></div>
+
+        <h3 style="margin-top:30px">
+
+            How many test observations were covered?
+
+        </h3>
+
+        ${T.interval_metrics.map(
+            coverageVisual
+        ).join("")}
+
+        ${takeaway(
+
+            "Volatility adjustment improved observed coverage. However, the final test contains only ten months, so reliable future calibration is not established."
+
+        )}
+
+        <p class="source">
+
+            Filled squares show coverage counts,
+            not the chronological sequence of months.
+
+        </p>
+
+        ${source("test.interval_metrics; test.prediction_intervals")}
+
+    `)
+
+    + technical("Interval statistics",`
+
+        ${table(
+
+            ["Method","Coverage","Mean width","Interval score"],
+
+            T.interval_metrics.map(r=>[
+
+                clean(r.method),
+
+                fmt(r.empirical_coverage_pct,1)+"%",
+
+                fmt(r.mean_interval_width),
+
+                fmt(r.mean_interval_score)
+
+            ])
+
+        )}
+
+        <p>
+
+            Interval score penalizes both excessive width
+            and observations falling outside the interval.
+            Lower is better.
+
+        </p>
+
+    `)
+
+    + panel("More data is not always better",`
+
+        ${bars(
+
+            D.version_comparison.common_period_metrics.map(
+
+                r=>[clean(r.version),r.MAAL]
+
+            )
+
+        )}
+
+        ${takeaway(`
+
+            Expanding the historical window changed
+            AR(1) MAAL by
+            ${fmt(-windowResult.V2_improvement_pct)}%
+            on the common test period.
+
+            Older observations may be less representative
+            of recent market conditions.
+
+        `)}
+
+        <p class="source">
+
+            Exploratory post-test comparison.
+            No retrospective model reselection.
+
+        </p>
+
+        ${source("version_comparison.history_expansion_effect")}
+
+    `)
+
+    + panel("Our archived November forecast",`
+
+        ${grid(
+
+            metric("Lower 80% bound",money(F.lower_80)),
+
+            metric("Central forecast",money(F.forecast)),
+
+            metric("Upper 80% bound",money(F.upper_80))
+
+        )}
+
+        ${takeaway(
+
+            "The central forecast suggests a relatively small decline, but the lower bound indicates severe downside risk."
+
+        )}
+
+        ${technical(
+
+            "Compare the benchmark forecasts",
+
+            table(
+
+                ["Model","Forecast","Expected change"],
+
+                D.final_forecast.forecasts.map(r=>[
+
+                    clean(r.model),
+
+                    money(r.forecast),
+
+                    fmt(r.forecast_change_pct)+"%"
+
+                ])
+
+            )
+
+        )}
+
+        <p class="source">
+
+            November 2026 archived forecast.
+            Not independently verified as prospective.
+
+        </p>
+
+    `)
+
+    + technical("How was the model selected?",`
+
+        ${grid(
+
+            metric("Training",D.dataset.training_observations),
+
+            metric("Validation",D.dataset.validation_observations),
+
+            metric("Final test",D.dataset.test_observations)
+
+        )}
+
+        <p>
+
+            Training estimates model parameters.
+            Validation selects the specification.
+            The final test evaluates the selected system
+            without retrospective reselection.
+
+        </p>
+
+        <p>
+
+            Evaluation uses expanding-window rolling-origin
+            forecasting. Historical data vintages are
+            incompletely verified.
+
+        </p>
+
+    `)
+
+    + technical("Statistical significance and loss sensitivity",`
+
+        <p>
+
+            MAAL versus Naive:
+            DM-HLN p-value = ${niceP(dm?.p_value)}.
+
+            The difference is not statistically significant
+            at the 5% level.
+
+        </p>
+
+        ${rawTable(
+            D.diagnostics.forecast_accuracy_significance
+        )}
+
+        <h3 style="margin-top:25px">Loss sensitivity</h3>
+
+        ${rawTable(T.loss_sensitivity)}
+
+    `)
+
+    + nextStory(
+
+        "risk",
+
+        "What happens when the model is wrong?",
+
+        "Forecast accuracy is only part of the story. The consequences of missing a major decline also matter."
+
+    );
+};
+
+function wireVisualForecast() {
+
+    if(!$("visualSample")) return;
+
+    function update() {
+
+        const key=$("visualMetric").value;
+
+        const sample=$("visualSample").value;
+
+        const definitions={
+
+            MAE:"Average absolute forecasting error. Lower is better.",
+
+            RMSE:"Forecast error with greater penalties for large mistakes. Lower is better.",
+
+            MAAL:
+
+                "Weighted absolute error. Overprediction costs "+
+                P.overestimation_cost+
+                " times the error, versus "+
+                P.underestimation_cost+
+                " for underprediction."
+
+        };
+
+        const rows=[...(
+
+            sample==="validation"
+            ?V.model_metrics
+            :T.point_metrics
+
+        )].sort((a,b)=>a[key]-b[key]);
+
+        $("visualMetricMeaning").innerHTML=`
+
+            <p style="font-size:13px">
+
+                ${definitions[key]}
+
+            </p>
+
+        `;
+
+        $("visualModelBars").innerHTML=bars(
+
+            rows.slice(0,6).map(r=>[
+
+                clean(r.model),r[key]
+
+            ])
+
+        );
+
+        $("visualModelResult").innerHTML=takeaway(
+
+            "Lowest "+key+": "+clean(rows[0].model)+
+            " ("+fmt(rows[0][key])+"). "+
+            "Changing the metric does not change "+
+            "the original model selection.",
+
+            "Comparison result"
+
+        );
+
+        $("visualModelTable").innerHTML=table(
+
+            ["Model","MAE","RMSE","MAAL"],
+
+            rows.map(r=>[
+
+                clean(r.model),
+
+                fmt(r.MAE),
+
+                fmt(r.RMSE),
+
+                fmt(r.MAAL)
+
+            ])
+
+        );
+    }
+
+    $("visualSample").onchange=update;
+
+    $("visualMetric").onchange=update;
+
+    update();
+
+    const selected=T.forecasts.filter(
+
+        r=>r.model===S.point_model
+
+    );
+
+    const months=selected.map(r=>r.forecast_month);
+
+    chart(
+
+        "visualTestChart",
+
+        months,
+
+        [
+
+            {
+
+                name:"Actual",
+
+                values:selected.map(r=>r.actual),
+
+                color:"#f4f1e9"
+
+            },
+
+            ...[
+
+                S.point_model,
+
+                S.primary_baseline,
+
+                S.seasonal_baseline
+
+            ].map((model,i)=>({
+
+                name:clean(model),
+
+                values:months.map(month=>
+
+                    T.forecasts.find(r=>
+
+                        r.model===model &&
+
+                        r.forecast_month===month
+
+                    )?.forecast ?? null
+
+                ),
+
+                color:["#dda747","#75c5b8","#ef9784"][i],
+
+                dash:i>0
+
+            }))
+
+        ],
+
+        "Actual prices and three competing forecasts"
+
+    );
+
+    const intervals=T.prediction_intervals.filter(
+
+        r=>r.method===S.interval_method
+
+    );
+
+    const values=intervals.flatMap(r=>[
+
+        r.actual,r.lower_80,r.upper_80
+
+    ]);
+
+    const min=Math.min(...values)*.93;
+
+    const max=Math.max(...values)*1.05;
+
+    const w=850,h=320;
+
+    const l=85,t=25,b=45,right=25;
+
+    const x=i=>l+i*(w-l-right)/
+
+        Math.max(1,intervals.length-1);
+
+    const y=v=>t+(max-v)*(h-t-b)/(max-min);
+
+    const upper=intervals.map(
+
+        (r,i)=>`${x(i)},${y(r.upper_80)}`
+
+    );
+
+    const lower=intervals.map(
+
+        (r,i)=>`${x(i)},${y(r.lower_80)}`
+
+    ).reverse();
+
+    const area=[...upper,...lower].join(" ");
+
+    const actual=intervals.map(
+
+        (r,i)=>`${x(i)},${y(r.actual)}`
+
+    ).join(" ");
+
+    const central=intervals.map(
+
+        (r,i)=>`${x(i)},${y(r.forecast)}`
+
+    ).join(" ");
+
+    let axes="";
+
+    for(let j=0;j<=4;j++) {
+
+        const v=min+(max-min)*j/4;
+
+        axes+=`
+
+            <line x1="${l}" x2="${w-right}"
+
+                y1="${y(v)}" y2="${y(v)}"
+
+                stroke="#363a32"/>
+
+            <text x="${l-10}" y="${y(v)+4}"
+
+                text-anchor="end"
+
+                font-size="12" fill="#a9ada3">
+
+                ${fmt(v,0)}
+
+            </text>
+
+        `;
+    }
+
+    $("visualIntervalChart").innerHTML=`
+
+        <svg class="chart"
+
+             viewBox="0 0 ${w} ${h}"
+
+             role="img"
+
+             aria-label="Actual and predicted oil prices with an 80 percent prediction interval">
+
+            ${axes}
+
+            <polygon
+
+                points="${area}"
+
+                fill="#dda747"
+
+                fill-opacity=".16"
+
+                stroke="#dda747"
+
+                stroke-width="1"
+
+                stroke-dasharray="5 5"
+
+            />
+
+            <polyline
+
+                points="${central}"
+
+                fill="none"
+
+                stroke="#dda747"
+
+                stroke-width="2.5"
+
+            />
+
+            <polyline
+
+                points="${actual}"
+
+                fill="none"
+
+                stroke="#f4f1e9"
+
+                stroke-width="2.5"
+
+            />
+
+            ${intervals.map((r,i)=>`
+
+                <circle
+
+                    cx="${x(i)}"
+
+                    cy="${y(r.actual)}"
+
+                    r="4"
+
+                    fill="${r.covered?"#75c5b8":"#ef9784"}">
+
+                    <title>
+
+                        ${r.forecast_month}:
+                        ${money(r.actual)}
+
+                    </title>
+
+                </circle>
+
+                <text
+
+                    x="${x(i)}"
+
+                    y="${h-10}"
+
+                    text-anchor="middle"
+
+                    fill="#a9ada3"
+
+                    font-size="10">
+
+                    ${r.forecast_month.slice(5,7)}
+
+                </text>
+
+            `).join("")}
+
+        </svg>
+
+        <div class="legend">
+
+            <span style="color:#dda747">
+
+                ▰ 80% prediction interval
+
+            </span>
+
+            <span style="color:#f4f1e9">
+
+                ━ Actual
+
+            </span>
+
+            <span style="color:#75c5b8">
+
+                ● Covered
+
+            </span>
+
+            <span style="color:#ef9784">
+
+                ● Outside interval
+
+            </span>
+
+        </div>
+
+        <p class="source">
+
+            Final test months, 2026.
+            Values in KZT per barrel.
+
+        </p>
+
+    `;
+}
+
+
+/* ===================================================
+   PAGE 5 — RISK MONITORING
+   =================================================== */
+
+function realityVisual() {
+
+    const values=[
+
+        R.actual,
+
+        F.lower_80,
+
+        F.forecast,
+
+        F.upper_80
+
+    ];
+
+    const min=Math.min(...values)*.9;
+
+    const max=Math.max(...values)*1.08;
+
+    const x=v=>65+(v-min)/(max-min)*650;
+
+    return `
+
+        <svg class="chart"
+
+             viewBox="0 0 780 240"
+
+             role="img"
+
+             aria-label="November actual outcome below the forecast prediction interval">
+
+            <rect
+
+                x="${x(F.lower_80)}"
+
+                y="85"
+
+                width="${x(F.upper_80)-x(F.lower_80)}"
+
+                height="70"
+
+                rx="8"
+
+                fill="#dda747"
+
+                opacity=".15"
+
+            />
+
+            <line x1="65" y1="120"
+
+                  x2="715" y2="120"
+
+                  stroke="#666a60"/>
+
+            <line
+
+                x1="${x(F.lower_80)}"
+
+                y1="75"
+
+                x2="${x(F.lower_80)}"
+
+                y2="167"
+
+                stroke="#dda747"
+
+                stroke-dasharray="5 5"
+
+            />
+
+            <line
+
+                x1="${x(F.upper_80)}"
+
+                y1="75"
+
+                x2="${x(F.upper_80)}"
+
+                y2="167"
+
+                stroke="#dda747"
+
+                stroke-dasharray="5 5"
+
+            />
+
+            <circle
+
+                cx="${x(F.forecast)}"
+
+                cy="120"
+
+                r="8"
+
+                fill="#dda747"
+
+            />
+
+            <circle
+
+                cx="${x(R.actual)}"
+
+                cy="120"
+
+                r="8"
+
+                fill="#ef9784"
+
+            />
+
+            <text
+
+                x="${x(F.forecast)}"
+
+                y="40"
+
+                text-anchor="middle"
+
+                fill="#dda747"
+
+                font-size="23"
+
+                font-weight="bold">
+
+                ${money(F.forecast)}
+
+            </text>
+
+            <text
+
+                x="${x(F.forecast)}"
+
+                y="60"
+
+                text-anchor="middle"
+
+                fill="#a9ada3"
+
+                font-size="12">
+
+                Forecast
+
+            </text>
+
+            <text
+
+                x="${x(R.actual)}"
+
+                y="203"
+
+                text-anchor="middle"
+
+                fill="#ef9784"
+
+                font-size="23"
+
+                font-weight="bold">
+
+                ${money(R.actual)}
+
+            </text>
+
+            <text
+
+                x="${x(R.actual)}"
+
+                y="222"
+
+                text-anchor="middle"
+
+                fill="#a9ada3"
+
+                font-size="12">
+
+                Reported actual
+
+            </text>
+
+            <text
+
+                x="${x(F.lower_80)}"
+
+                y="180"
+
+                text-anchor="start"
+
+                fill="#dda747"
+
+                font-size="11">
+
+                Lower: ${money(F.lower_80)}
+
+            </text>
+
+            <text
+
+                x="${x(F.upper_80)}"
+
+                y="180"
+
+                text-anchor="end"
+
+                fill="#dda747"
+
+                font-size="11">
+
+                Upper: ${money(F.upper_80)}
+
+            </text>
+
+        </svg>
+
+        <p class="source">
+
+            Gold area: archived 80% prediction interval.
+            All values are KZT per barrel.
+
+        </p>
+
+    `;
+}
+
+riskPage = function() {
+
+    const precision=W.TP+W.FP
+
+        ?100*W.TP/(W.TP+W.FP)
+
+        :null;
+
+    const bestTest=[...T.warning_metrics].sort(
+
+        (a,b)=>a.total_warning_loss-b.total_warning_loss
+
+    )[0];
+
+    const valSelected=find(
+
+        V.warning_metrics,"method",S.warning_method
+
+    );
+
+    const ties=V.warning_metrics.filter(
+
+        r=>r.total_warning_loss===
+
+           valSelected.total_warning_loss
+
+    );
+
+    return header(
+
+        "05 / Risk Monitoring",
+
+        "What if the forecast is wrong?",
+
+        "A useful forecasting system must communicate uncertainty and help users prepare for adverse outcomes."
+
+    )
+
+    + feature(
+
+        fmt(R.actual_change_pct)+"%",
+
+        "November 2026 · Reported monthly change",
+
+        "The shock was larger than predicted.",
+
+        "The reported outcome fell below the forecast's lower prediction bound."
+
+    )
+
+    + panel(
+
+        "Reality Check — forecast versus actual",
+
+        realityVisual()
+
+        + grid(
+
+            metric(
+
+                "Forecast overestimation",
+
+                money(R.forecast-R.actual)
+
+            ),
+
+            metric(
+
+                "Below lower bound",
+
+                money(F.lower_80-R.actual)
+
+            ),
+
+            metric(
+
+                "Interval result",
+
+                R.interval_covered?"Covered":"Missed"
+
+            )
+
+        )
+
+        + takeaway(
+
+            "Even a carefully selected model can miss extreme market shocks. This November evaluation is retrospective, not verified prospective."
+
+        )
+
+        + source("reality_check.results; final_forecast")
+
+    )
+
+    + panel("Can we identify adverse months?",`
+
+        ${grid(
+
+            metric(
+
+                "Selected policy",
+
+                clean(S.warning_method)
+
+            ),
+
+            metric(
+
+                "Recall",
+
+                fmt(W.recall_pct,0)+"%",
+
+                "Share of adverse events detected"
+
+            ),
+
+            metric(
+
+                "Precision",
+
+                fmt(precision,0)+"%",
+
+                "Share of warnings that were correct"
+
+            )
+
+        )}
+
+        <div class="confusion-grid">
+
+            <div class="confusion-cell">
+
+                <small>Correct warnings · TP</small>
+
+                <strong>${W.TP}</strong>
+
+                <p>Alert and adverse event occurred</p>
+
+            </div>
+
+            <div class="confusion-cell error">
+
+                <small>False alarms · FP</small>
+
+                <strong>${W.FP}</strong>
+
+                <p>Alert but no adverse event</p>
+
+            </div>
+
+            <div class="confusion-cell error">
+
+                <small>Missed events · FN</small>
+
+                <strong>${W.FN}</strong>
+
+                <p>No alert despite an adverse event</p>
+
+            </div>
+
+            <div class="confusion-cell">
+
+                <small>Correct non-warnings · TN</small>
+
+                <strong>${W.TN}</strong>
+
+                <p>No alert and no adverse event</p>
+
+            </div>
+
+        </div>
+
+        ${takeaway(
+
+            "Always Alert catches every adverse event because it warns every month. It does not distinguish dangerous months from normal months."
+
+        )}
+
+        ${source("test.warning_metrics")}
+
+    `)
+
+    + panel("What does a warning cost?",`
+
+        <div class="controls">
+
+            <label for="visualWarningSample">
+
+                Evaluation period
+
+            </label>
+
+            <select id="visualWarningSample">
+
+                <option value="validation">Validation</option>
+
+                <option value="test" selected>Final Test</option>
+
+            </select>
+
+        </div>
+
+        <div id="visualWarningBars"></div>
+
+        <p>
+
+            Warning loss =
+            ${P.missed_event_cost} × missed events
+            + ${P.false_alarm_cost} × false alarms.
+
+            Lower is better.
+
+        </p>
+
+        ${takeaway(`
+
+            Always Alert tied with ${ties.length-1}
+            other policies during validation.
+
+            On the final test,
+            ${clean(bestTest.method)}
+            achieved a lower loss of
+            ${bestTest.total_warning_loss},
+            versus ${W.total_warning_loss}
+            for Always Alert.
+
+            The selected policy was not retrospectively changed.
+
+        `)}
+
+        ${technical(
+
+            "View all warning metrics",
+
+            '<div id="visualWarningTable"></div>'
+
+        )}
+
+        ${source("validation.warning_metrics; test.warning_metrics")}
+
+    `)
+
+    + panel("From uncertainty to a decision",`
+
+        ${riskScale()}
+
+        ${table(
+
+            ["Local price decline","Illustrative action"],
+
+            [
+
+                ["Below 5%","Routine monitoring"],
+
+                ["5% to less than 10%","Additional analysis"],
+
+                ["10% or more","Stress testing"]
+
+            ]
+
+        )}
+
+        <p class="source">
+
+            Research thresholds, not official government policy.
+            The threshold classification is separate
+            from the Always Alert warning policy.
+
+        </p>
+
+    `)
+
+    + technical("Decision-maker and usefulness test",`
+
+        ${table(
+
+            ["Question","Answer"],
+
+            [
+
+                ["Intended user","Fiscal or economic risk analyst"],
+
+                ["Timing","Monthly review after data publication"],
+
+                ["Decision","Monitoring and stress-testing intensity"],
+
+                ["Without KAZOIL","Illustrative routine monitoring"],
+
+                ["Benefit","Earlier investigation of downside risk"],
+
+                ["Cost","Staff time spent on unnecessary warnings"]
+
+            ]
+
+        )}
+
+        <p>
+
+            A confirmed institution and documented
+            decision date remain to be established.
+
+        </p>
+
+    `)
+
+    + technical("Complete November forecast comparison",`
+
+        ${rawTable(D.reality_check.results)}
+
+    `)
+
+    + nextStory(
+
+        "scenario",
+
+        "Can we prepare for the next shock?",
+
+        "Change oil prices and exchange rates yourself to explore potential downside exposure."
+
+    );
+};
+
+function wireVisualWarning() {
+
+    if(!$("visualWarningSample")) return;
+
+    function update() {
+
+        const rows=[...(
+
+            $("visualWarningSample").value==="test"
+
+            ?T.warning_metrics
+
+            :V.warning_metrics
+
+        )].sort(
+
+            (a,b)=>a.total_warning_loss-b.total_warning_loss
+
+        );
+
+        $("visualWarningBars").innerHTML=bars(
+
+            rows.map(r=>[
+
+                clean(r.method),r.total_warning_loss
+
+            ])
+
+        );
+
+        $("visualWarningTable").innerHTML=table(
+
+            ["Policy","TP","TN","FP","FN","Loss"],
+
+            rows.map(r=>[
+
+                clean(r.method),
+
+                r.TP,r.TN,r.FP,r.FN,
+
+                r.total_warning_loss
+
+            ])
+
+        );
+    }
+
+    $("visualWarningSample").onchange=update;
+
+    update();
+}
+
+
+/* ===================================================
+   PAGE 6 — SCENARIO SIMULATOR
+   =================================================== */
+
+scenarioPage = function() {
+
+    return header(
+
+        "06 / Scenario Simulator",
+
+        "What if oil falls tomorrow?",
+
+        "Explore hypothetical changes relative to the last observed monthly market conditions."
+
+    )
+
+    + panel("Build your scenario",`
+
+        <label class="slider-label" for="newOil">
+
+            Brent price change
+
+            <strong id="newOilValue">0%</strong>
+
+        </label>
+
+        <input id="newOil" type="range"
+
+               min="-50" max="50" value="0" step="1">
+
+        <label class="slider-label" for="newFX">
+
+            USD/KZT change
+
+            <strong id="newFXValue">0%</strong>
+
+        </label>
+
+        <input id="newFX" type="range"
+
+               min="-30" max="30" value="0" step="1">
+
+        <div class="controls">
+
+            <button class="secondary-button"
+
+                onclick="visualPreset(-20,0)">
+
+                Oil shock
+
+            </button>
+
+            <button class="secondary-button"
+
+                onclick="visualPreset(0,15)">
+
+                Weaker tenge
+
+            </button>
+
+            <button class="secondary-button"
+
+                onclick="visualPreset(-20,15)">
+
+                Currency offset
+
+            </button>
+
+            <button class="secondary-button"
+
+                onclick="visualPreset(-20,-10)">
+
+                Combined downside
+
+            </button>
+
+            <button class="secondary-button"
+
+                onclick="visualPreset(0,0)">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <div id="visualScenarioResult"></div>
+
+        <div class="scenario-row">
+
+            <div class="scenario-row-label">
+
+                <span>Reference price</span>
+
+                <strong>
+
+                    ${money(last.oil_price_kzt_per_barrel)}
+
+                </strong>
+
+            </div>
+
+            <div class="scenario-track">
+
+                <div class="scenario-fill"
+
+                    id="referenceBar"
+
+                    style="background:#858a80">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="scenario-row">
+
+            <div class="scenario-row-label">
+
+                <span>Scenario price</span>
+
+                <strong id="scenarioBarLabel"></strong>
+
+            </div>
+
+            <div class="scenario-track">
+
+                <div class="scenario-fill"
+
+                     id="resultBar">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="visualScenarioAction"></div>
+
+        <p class="source">
+
+            Reference month: ${esc(last.month)}.
+            This is a hypothetical calculation,
+            not a new statistical forecast.
+
+        </p>
+
+    `)
+
+    + panel("How should we interpret the result?",`
+
+        ${riskScale()}
+
+        ${takeaway(
+
+            "Oil prices and exchange rates interact multiplicatively. A 20% Brent decline combined with a 15% USD/KZT increase produces an 8% local price decline."
+
+        )}
+
+        ${technical("Show the calculation",`
+
+            <p>
+
+                Scenario price = reference Brent ×
+                (1 + Brent change) × reference USD/KZT ×
+                (1 + exchange rate change).
+
+            </p>
+
+            <p>
+
+                Percentage changes are expressed
+                as decimals.
+
+            </p>
+
+            <p>
+
+                This mechanism does not estimate fiscal
+                revenues, production or economic growth.
+
+            </p>
+
+        `)}
+
+    `)
+
+    + nextStory(
+
+        "methods",
+
+        "What have we learned?",
+
+        "The final chapter summarizes our findings and shows the evidence behind them."
+
+    );
+};
+
+function updateVisualScenario() {
+
+    const a=Number($("newOil").value);
+
+    const b=Number($("newFX").value);
+
+    const reference=last.oil_price_kzt_per_barrel;
+
+    const price=reference*(1+a/100)*(1+b/100);
+
+    const change=100*(price/reference-1);
+
+    const level=riskLevel(change);
+
+    $("newOilValue").textContent=a+"%";
+
+    $("newFXValue").textContent=b+"%";
+
+    $("visualScenarioResult").innerHTML=feature(
+
+        (change>0?"+":"")+fmt(change,1)+"%",
+
+        "Change from reference",
+
+        money(price)+" per barrel",
+
+        "Scenario classification: "+level
+
+    );
+
+    const maximum=Math.max(price,reference)*1.05;
+
+    $("referenceBar").style.width=
+
+        reference/maximum*100+"%";
+
+    $("resultBar").style.width=
+
+        price/maximum*100+"%";
+
+    $("resultBar").style.background=
+
+        level==="HIGH"?"#ef9784":
+
+        level==="MODERATE"?"#dda747":"#75c5b8";
+
+    $("scenarioBarLabel").textContent=money(price);
+
+    $("visualScenarioAction").innerHTML=takeaway(
+
+        riskAction(change),
+
+        "Scenario interpretation"
+
+    );
+}
+
+function visualPreset(a,b) {
+
+    $("newOil").value=a;
+
+    $("newFX").value=b;
+
+    updateVisualScenario();
+}
+
+function wireVisualScenario() {
+
+    if(!$("newOil")) return;
+
+    $("newOil").oninput=updateVisualScenario;
+
+    $("newFX").oninput=updateVisualScenario;
+
+    updateVisualScenario();
+}
+
+
+/* ===================================================
+   PAGE 7 — CONCLUSIONS & DATA
+   =================================================== */
+
+function diagnosticLine(name,meaning,result) {
+
+    return `
+        <div class="diagnostic-line">
+
+            <div>
+
+                <strong>${name}</strong>
+
+                <p>${meaning}</p>
+
+            </div>
+
+            <div class="diagnostic-result">
+
+                ${result}
+
+            </div>
+
+        </div>
+    `;
+}
+
+methods = function() {
+
+    const diag=D.diagnostics;
+
+    const residual=find(
+
+        diag.ar1_residual_diagnostics,
+
+        "sample","full_sample"
+
+    );
+
+    const dm=diag.forecast_accuracy_significance.find(
+
+        r=>r.loss==="MAAL" &&
+
+           r.benchmark===S.primary_baseline
+
+    );
+
+    const reliability=find(
+
+        diag.prediction_interval_reliability,
+
+        "method",S.interval_method
+
+    );
+
+    return header(
+
+        "07 / Conclusions & Data",
+
+        "What the evidence tells us.",
+
+        "The objective is not perfect prediction, but better understanding of economic uncertainty."
+
+    )
+
+    + `<section class="story" style="padding-top:15px">
+
+        <div class="eyebrow">Three key findings</div>
+
+        <div class="channels">
+
+            <div class="channel">
+
+                <strong>01</strong>
+
+                <div>
+
+                    <h3>Oil exposure has two drivers.</h3>
+
+                    <p>
+
+                        Brent prices and USD/KZT must be
+                        considered together.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="channel">
+
+                <strong>02</strong>
+
+                <div>
+
+                    <h3>Better models are not always complex.</h3>
+
+                    <p>
+
+                        AR(1) achieved lower asymmetric loss,
+                        but its advantage over Naive
+                        remains statistically unproven.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="channel">
+
+                <strong>03</strong>
+
+                <div>
+
+                    <h3>Uncertainty matters as much as accuracy.</h3>
+
+                    <p>
+
+                        Prediction intervals and scenario analysis
+                        help communicate risks that a single
+                        point forecast cannot capture.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>`
+
+    + panel("How reliable is our model?",`
+
+        ${diagnosticLine(
+
+            "Stationarity — ADF & KPSS",
+
+            "Tests whether the series has stable statistical properties.",
+
+            "Nonstationary levels supported"
+
+        )}
+
+        ${diagnosticLine(
+
+            "AR(1) coefficient",
+
+            "Measures dependence on the previous month's price.",
+
+            fmt(residual?.AR1_coefficient,4)+
+            " · Strong persistence"
+
+        )}
+
+        ${diagnosticLine(
+
+            "Ljung–Box",
+
+            "Checks whether patterns remain in forecast residuals.",
+
+            "p = "+niceP(residual?.Ljung_Box_12_p)+
+            " · Autocorrelation remains"
+
+        )}
+
+        ${diagnosticLine(
+
+            "Jarque–Bera",
+
+            "Tests whether residuals follow a normal distribution.",
+
+            "p = "+niceP(residual?.Jarque_Bera_p)+
+            " · Normality rejected"
+
+        )}
+
+        ${diagnosticLine(
+
+            "ARCH-LM",
+
+            "Checks for systematic changes in residual volatility.",
+
+            "p = "+niceP(residual?.ARCH_LM_6_p)+
+            " · Not significant at 5%"
+
+        )}
+
+        ${diagnosticLine(
+
+            "DM-HLN",
+
+            "Tests whether AR(1) and Naive have different expected MAAL.",
+
+            "p = "+niceP(dm?.p_value)+
+            " · Superiority not established"
+
+        )}
+
+        ${diagnosticLine(
+
+            "Interval reliability",
+
+            "Measures how often actual prices fall within the interval.",
+
+            fmt(reliability?.coverage_pct,0)+
+            "% coverage · Small sample"
+
+        )}
+
+        ${takeaway(
+
+            "The model is useful for structured risk analysis, but residual patterns, non-normal errors and a small final test limit its reliability."
+
+        )}
+
+        ${source("diagnostics")}
+
+    `)
+
+    + `<h2 style="margin-top:40px">
+
+        Technical research library
+
+    </h2>
+
+    <p>
+
+        Expand any section to inspect the original
+        statistical results.
+
+    </p>`
+
+    + technical("ADF & KPSS — stationarity results",`
+
+        <p>
+
+            ADF tests the unit-root null hypothesis.
+            KPSS tests the stationarity null hypothesis.
+
+        </p>
+
+        <p>
+
+            A p-value below 0.05 rejects the
+            corresponding null hypothesis.
+
+        </p>
+
+        ${rawTable(diag.stationarity)}
+
+        <p class="source">
+
+            KPSS warning fields indicate when the reported
+            p-value is a lookup-table bound.
+
+        </p>
+
+    `)
+
+    + technical("AR(1) — estimated coefficients",`
+
+        ${rawTable(diag.ar1_coefficients)}
+
+        <p>
+
+            A coefficient close to one indicates persistence.
+            It does not independently establish stationarity.
+
+        </p>
+
+    `)
+
+    + technical("Residual diagnostics",`
+
+        ${rawTable(diag.ar1_residual_diagnostics)}
+
+        <p>
+
+            Tests assess remaining autocorrelation,
+            normality and conditional heteroskedasticity.
+
+            The summary above refers to the full-sample
+            residual diagnostics.
+
+        </p>
+
+    `)
+
+    + technical("Forecast accuracy significance — DM-HLN",`
+
+        ${rawTable(diag.forecast_accuracy_significance)}
+
+        <p>
+
+            Failure to reject equal expected loss does
+            not prove that two forecasting models
+            have identical accuracy.
+
+        </p>
+
+    `)
+
+    + technical("Prediction interval reliability",`
+
+        ${rawTable(diag.prediction_interval_reliability)}
+
+        <p>
+
+            The selected method's reported 95% coverage
+            confidence interval is
+
+            ${fmt(reliability?.CI95_lower_pct,1)}%
+
+            to
+
+            ${fmt(reliability?.CI95_upper_pct,1)}%.
+
+            This illustrates uncertainty from the
+            small evaluation sample.
+
+        </p>
+
+    `)
+
+    + technical("Model Card V2",`
+
+        ${table(["Specification","Value"],[
+
+            ["Target",D.target.name],
+
+            ["Unit",D.target.unit],
+
+            ["Frequency",D.target.frequency],
+
+            ["Horizon",D.target.forecast_horizon_months+" month"],
+
+            ["Observations",D.dataset.observations],
+
+            ["Selected model",clean(S.point_model)],
+
+            ["Primary benchmark",clean(S.primary_baseline)],
+
+            ["Secondary benchmark",clean(S.seasonal_baseline)],
+
+            ["Interval",clean(S.interval_method)],
+
+            ["Warning policy",clean(S.warning_method)],
+
+            ["Primary metric",P.primary_metric],
+
+            ["Evaluation",P.evaluation_type],
+
+            ["Validation",P.validation_method]
+
+        ])}
+
+    `)
+
+    + technical("Methods & limitations",`
+
+        ${D.limitations.map(item=>`
+
+            <p>— ${esc(item)}</p>
+
+        `).join("")}
+
+        <p>
+
+            The annual fiscal series is archived separately.
+            It is not a direct target or input of
+            the monthly V2 forecasting model.
+
+        </p>
+
+    `)
+
+    + panel("Explore the original data",`
+
+        <div class="two-columns">
+
+            <div>
+
+                <h3>Brent crude oil</h3>
+
+                <p>FRED / U.S. Energy Information Administration</p>
+
+                <a href="https://fred.stlouisfed.org/series/MCOILBRENTEU"
+
+                   target="_blank" rel="noopener">
+
+                    View source →
+
+                </a>
+
+            </div>
+
+            <div>
+
+                <h3>Exchange rates</h3>
+
+                <p>National Bank of Kazakhstan</p>
+
+                <a href="https://nationalbank.kz/"
+
+                   target="_blank" rel="noopener">
+
+                    View source →
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <h3 style="margin-top:30px">
+
+            Historical and fiscal context
+
+        </h3>
+
+        <p>
+
+            Historical context is based on KazMunayGas
+            and other industry sources.
+            The annual fiscal data come from the
+            archived previous website artifact.
+
+        </p>
+
+        <div class="controls">
+
+            <button class="secondary-button"
+
+                onclick="downloadData(
+                    M,
+                    'monthly_v2.csv'
+                )">
+
+                Monthly data CSV
+
+            </button>
+
+            <button class="secondary-button"
+
+                onclick="downloadData(
+                    annualFiscal,
+                    'annual_fiscal.csv'
+                )">
+
+                Annual data CSV
+
+            </button>
+
+            <a href="model/artifact.json" download>
+
+                Original V2 JSON ↓
+
+            </a>
+
+        </div>
+
+        ${technical(
+
+            "Source file hashes",
+
+            table(
+
+                ["File","SHA-256"],
+
+                Object.entries(D.source_files_sha256||{})
+
+            )
+
+        )}
+
+        <p class="source">
+
+            A complete external-source evidence ledger
+            remains to be documented.
+
+        </p>
+
+    `)
+
+    + technical("Run It Yourself",`
+
+        <p>
+
+            The website reads the original V2 model artifact.
+
+        </p>
+
+        <pre>python3 -m http.server 8000</pre>
+
+        <p>
+
+            Open localhost:8000 in your browser.
+
+        </p>
+
+        <p>
+
+            Regenerating model forecasts requires the
+            original Python research pipeline.
+
+        </p>
+
+        <a href="https://github.com/asylhanasem0906-lang/kz-oil-revenue-dependence"
+
+           target="_blank" rel="noopener">
+
+            Original research repository →
+
+        </a>
+
+    `)
+
+    + `<div class="story-end">
+
+        <div class="eyebrow">
+
+            The end of the journey
+
+        </div>
+
+        <h2>
+
+            Understanding risk is the first step
+            toward better decisions.
+
+        </h2>
+
+        <p>
+
+            KAZOIL · Kazakh-British Technical University
+
+            <br>
+
+            Data Analysis and Economic Forecasting
+
+        </p>
+
+        <button class="primary-button"
+
+                onclick="go('overview')">
+
+            Return to the beginning ↑
+
+        </button>
+
+    </div>`;
+};
+
+
+/* ===================================================
+   CONNECT NEW ANALYTICAL PAGES
+   =================================================== */
+
+const originalRender = render;
+
+render = function() {
+
+    originalRender();
+
+    const page=location.hash.slice(1)||"overview";
+
+    // Never modify Overview
+
+    if(page==="overview") return;
+
+    if(page==="dependence" && $("fiscalChart")) {
+
+        chart(
+
+            "fiscalChart",
+
+            annualFiscal.map(r=>String(r.year)),
+
+            [{
+
+                name:"Fiscal dependence indicator (%)",
+
+                values:annualFiscal.map(r=>r.Y_share_pct),
+
+                color:"#dda747"
+
+            }],
+
+            "Annual fiscal dependence indicator, 2007 to 2025"
+
+        );
+    }
+
+    if(page==="market") {
+
+        wireVisualMarket();
+
+    }
+
+    if(page==="forecast") {
+
+        wireVisualForecast();
+
+    }
+
+    if(page==="risk") {
+
+        wireVisualWarning();
+
+    }
+
+    if(page==="scenario") {
+
+        wireVisualScenario();
+
+    }
+
+};
+
+/* END OF NEW ANALYTICAL PAGES */
+
+start();
+
+</script>
+
+</body>
+</html>
